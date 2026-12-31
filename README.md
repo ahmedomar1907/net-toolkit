@@ -2,7 +2,7 @@
 
 A phone-first network toolkit for IT support work: a subnet calculator, VLSM planner, DHCP scope calculator, port lookup, Windows error codes, troubleshooting steps, a command reference, guides, checklists and practice quizzes. The interface is Arabic and right-to-left; technical terms stay in English. Every calculation runs in the browser. There is no account, no backend and no data leaves the device.
 
-Live: https://nettoolkit.surge.sh
+Live: https://ahmedomar1907.github.io/net-toolkit/ (also at https://nettoolkit.surge.sh)
 
 ## What is in it
 
