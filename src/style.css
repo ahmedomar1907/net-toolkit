@@ -1,0 +1,3043 @@
+/* A dark, phone-first surface for the toolkit. The kit's tokens are remapped so
+   its own components (buttons, slider, copy control) take the same palette. */
+:root {
+    --nt-bg: #100e0d;
+    --nt-surface: #191513;
+    --nt-raised: #221d1a;
+    --nt-line: #2e2724;
+    --nt-ink: #f5efeb;
+    --nt-ink-2: #b6aaa3;
+    --nt-ink-3: #857972;
+    --nt-teal: #6fc2ad;
+    --nt-amber: #e8b25f;
+    --nt-indigo: #9aa0e0;
+    --nt-coral: #ef8a7a;
+
+    --ds-background-1: var(--nt-raised);
+    --ds-background-2: var(--nt-bg);
+    --ds-background-3: #2c2523;
+    --ds-foreground-1: var(--nt-ink);
+    --ds-foreground-2: rgba(245, 239, 235, 0.72);
+    --ds-foreground-3: rgba(245, 239, 235, 0.5);
+    --ds-foreground-4: rgba(245, 239, 235, 0.18);
+    --ds-foreground-5: rgba(245, 239, 235, 0.06);
+    --ds-hairline: var(--nt-line);
+    --ds-muted: var(--nt-surface);
+    --ds-success: var(--nt-teal);
+    --ds-success-wash: rgba(111, 194, 173, 0.14);
+    --ds-danger: #ff6f78;
+    --ds-danger-wash: rgba(255, 111, 120, 0.12);
+    --ds-shadow-control: 0 1px 2px rgba(0, 0, 0, 0.5);
+    color-scheme: dark;
+}
+
+html, body, #root { margin: 0; min-height: 100%; }
+body { background: var(--ds-page); color: var(--ds-ink); }
+
+.nt-accent-teal { --accent: var(--nt-teal); --accent-wash: rgba(111, 194, 173, 0.13); }
+.nt-accent-indigo { --accent: var(--nt-indigo); --accent-wash: rgba(154, 160, 224, 0.13); }
+.nt-accent-amber { --accent: var(--nt-amber); --accent-wash: rgba(232, 178, 95, 0.13); }
+.nt-accent-coral { --accent: var(--nt-coral); --accent-wash: rgba(239, 138, 122, 0.13); }
+
+/* Header */
+.nt-head { display: flex; flex-direction: column; gap: 16px; }
+.nt-brand-link { display: inline-flex; align-items: baseline; gap: 10px; text-decoration: none; color: inherit; }
+.nt-brand-name { font-family: var(--ds-font-display); font-size: 20px; letter-spacing: -0.02em; }
+.nt-brand-ar { color: var(--ds-ink-2); font-size: 14px; }
+
+.nt-tabs { display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-tabs a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 1 auto;
+    min-height: 44px;
+    padding: 0 14px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 999px;
+    color: var(--ds-ink-2);
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.nt-tabs a[aria-current="page"] {
+    border-color: var(--ds-teal);
+    background: var(--ds-teal);
+    color: #10201c;
+    font-weight: 600;
+}
+
+/* Home */
+.nt-home-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 24px 20px 20px;
+    border: 1px solid var(--nt-line);
+    border-radius: 20px;
+    background:
+        radial-gradient(120% 90% at 50% -10%, rgba(111, 194, 173, 0.16) 0%, rgba(111, 194, 173, 0) 62%),
+        linear-gradient(180deg, #1b1715 0%, #141110 100%);
+    overflow: hidden;
+}
+.nt-eyebrow {
+    display: flex;
+    gap: 8px;
+    margin: 0;
+    color: var(--nt-teal);
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+.nt-home-title {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 400;
+    font-size: clamp(26px, 8vw, 34px);
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+}
+.nt-home-intro { margin: 0; color: var(--nt-ink-2); font-size: 15px; line-height: 24px; text-wrap: pretty; }
+.nt-hero-art { display: block; width: 100%; height: auto; margin: 4px 0 0; }
+.nt-home-meta { margin: 0; color: var(--nt-ink-3); font-size: 12px; letter-spacing: 0.04em; }
+
+.nt-section { display: flex; flex-direction: column; gap: 14px; }
+.nt-section-title {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: -0.02em;
+}
+.nt-section-title span { color: var(--nt-ink-3); font-family: var(--ds-font-text); font-size: 13px; letter-spacing: 0; }
+
+.nt-tools { display: grid; gap: 12px; }
+.nt-tool {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px;
+    border: 1px solid var(--nt-line);
+    border-radius: 14px;
+    background: var(--nt-surface);
+    color: inherit;
+    text-decoration: none;
+}
+.nt-tool-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent-wash, rgba(111, 194, 173, 0.13));
+    color: var(--accent, var(--nt-teal));
+}
+.nt-tool-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; flex: 1 1 auto; }
+.nt-tool-head { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+.nt-tool-name { font-weight: 600; font-size: 16px; }
+.nt-tool-ar { color: var(--nt-ink-3); font-size: 12px; }
+.nt-tool-line { margin-top: 4px; color: var(--nt-ink-2); font-size: 13px; line-height: 20px; }
+.nt-tool-arrow { flex: none; align-self: center; color: var(--nt-ink-3); font-size: 20px; line-height: 1; }
+.nt-tool-soon {
+    align-self: flex-start;
+    margin-top: 6px;
+    padding: 3px 8px;
+    border: 1px solid var(--nt-line);
+    border-radius: 999px;
+    color: var(--nt-ink-3);
+    font-size: 11px;
+    white-space: nowrap;
+}
+.nt-tool.is-soon { opacity: 0.6; }
+@media (hover: hover) {
+    .nt-tool:not(.is-soon):hover { border-color: var(--accent, var(--nt-teal)); }
+    .nt-tool:not(.is-soon):hover .nt-tool-name { text-decoration: underline; text-underline-offset: 3px; }
+}
+
+/* Fields */
+.nt-field { display: flex; flex-direction: column; gap: 6px; }
+.nt-field-inner { display: flex; flex-direction: column; gap: 6px; }
+.nt-field-label { color: var(--ds-ink-2); font-size: 13px; }
+/* A label that is a Latin word (gateway, prefix) keeps its own direction but
+   still sits on the right like every other label in the form. */
+.nt-field-label[dir="ltr"] { text-align: right; }
+.nt-field-hint { color: var(--ds-ink-3); font-size: 12px; line-height: 18px; }
+.file-field {
+    height: 44px;
+    direction: ltr;
+    text-align: left;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 16px;
+    letter-spacing: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+/* Slider */
+.file-slider::-webkit-slider-runnable-track {
+    background: linear-gradient(to right, var(--ds-teal) var(--file-slider-fill, 50%), #3b3330 var(--file-slider-fill, 50%));
+}
+.file-slider::-moz-range-track {
+    background: linear-gradient(to right, var(--ds-teal) var(--file-slider-fill, 50%), #3b3330 var(--file-slider-fill, 50%));
+}
+.file-slider::-webkit-slider-thumb { border-color: #4a413d; }
+
+/* Stepper */
+.nt-stepper { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.nt-step-btn {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 10px;
+    background: var(--ds-white);
+    color: var(--ds-ink);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.nt-step-btn:disabled { color: var(--ds-ink-4); cursor: default; }
+.nt-step-value {
+    min-width: 56px;
+    color: var(--ds-teal);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 18px;
+    font-weight: 600;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.nt-step-hint { color: var(--ds-ink-2); font-size: 13px; line-height: 20px; }
+
+/* Errors */
+.nt-error {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px;
+    border: 1px solid var(--ds-red);
+    border-radius: 12px;
+    background: var(--ds-danger-wash);
+}
+.nt-error-title { margin: 0; color: var(--ds-red); font-weight: 600; }
+.nt-error-text { margin: 0; color: var(--ds-red); font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; line-height: 20px; }
+.nt-error-ar { margin: 4px 0 0; color: var(--ds-ink); font-size: 13px; line-height: 20px; }
+
+/* Hero result */
+.nt-hero {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 16px;
+    background: var(--ds-white);
+}
+.nt-hero-label { margin: 0; color: var(--ds-ink-2); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.nt-hero-value {
+    margin: 0;
+    color: var(--ds-teal);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: clamp(22px, 7vw, 30px);
+    font-weight: 600;
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+.nt-hero-ar { margin: 0; color: var(--ds-ink-2); font-size: 13px; line-height: 20px; }
+.nt-hero .file-button { align-self: flex-start; }
+
+/* Result cards */
+.nt-cards { display: grid; gap: 12px; }
+.nt-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 16px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 12px;
+    background: var(--ds-raised);
+}
+.nt-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.nt-card-label { margin: 0; color: var(--ds-ink-2); font-size: 11px; }
+.nt-card-value {
+    margin: 0;
+    color: var(--ds-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 19px;
+    font-weight: 600;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+}
+.nt-card-use { margin: 0; color: var(--ds-ink-2); font-size: 14px; line-height: 21px; }
+.nt-card-ar { margin: 0; color: var(--ds-ink-2); font-size: 13px; line-height: 20px; }
+
+.nt-pairs { display: flex; flex-direction: column; margin: 0; }
+.nt-pairs > div { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 6px 0; border-top: 1px solid var(--ds-hairline); }
+.nt-pairs dt { flex: none; color: var(--ds-ink-2); font-size: 13px; white-space: nowrap; }
+.nt-pairs dd { margin: 0; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+
+.nt-note {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: var(--ds-raised);
+}
+.nt-note-title { margin: 0; color: var(--ds-ink-2); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.nt-note-ar { margin: 0; font-size: 13px; line-height: 20px; }
+
+/* VLSM */
+.nt-needs { display: grid; gap: 12px; }
+.nt-need { display: grid; grid-template-columns: 1fr 44px; gap: 8px; align-items: end; }
+.nt-remove {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ds-ink-2);
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+}
+.nt-remove:disabled { color: var(--ds-ink-4); cursor: default; }
+.nt-add {
+    width: 100%;
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px dashed var(--ds-hairline);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ds-teal);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+/* Converter */
+.nt-switch { display: flex; gap: 8px; }
+.nt-switch-btn {
+    flex: 1 1 0;
+    min-height: 44px;
+    padding: 0 12px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ds-ink-2);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.nt-switch-btn.is-on { border-color: var(--ds-teal); background: var(--ds-teal); color: #10201c; font-weight: 600; }
+
+.nt-bits { display: flex; flex-direction: column; gap: 4px; }
+.nt-bit-row { display: grid; grid-template-columns: repeat(8, 1fr); gap: 4px; }
+.nt-bit {
+    padding: 8px 0;
+    border-radius: 6px;
+    background: var(--ds-raised);
+    color: var(--ds-ink-2);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    text-align: center;
+    font-variant-numeric: tabular-nums;
+}
+.nt-bit.is-net { background: var(--ds-success-wash); color: var(--ds-teal); font-weight: 600; }
+.nt-legend { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--ds-ink-2); font-size: 13px; flex-wrap: wrap; }
+.nt-legend-dot { width: 10px; height: 10px; border-radius: 3px; background: var(--ds-teal); }
+.nt-legend-dot.is-host { background: var(--ds-raised); box-shadow: inset 0 0 0 1px var(--ds-hairline); }
+
+/* Ports */
+.nt-ports { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; }
+.nt-port { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid var(--ds-hairline); }
+.nt-port:last-child { border-bottom: 0; }
+.nt-port-num {
+    flex: none;
+    min-width: 44px;
+    color: var(--ds-teal);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.nt-port-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nt-port-service { font-weight: 600; }
+.nt-port-proto { color: var(--ds-ink-3); font-size: 12px; font-weight: 400; }
+.nt-port-use { color: var(--ds-ink-2); font-size: 13px; line-height: 20px; }
+.nt-empty { margin: 0; color: var(--ds-ink-2); font-size: 14px; line-height: 22px; }
+
+/* Troubleshooting */
+.nt-acc-list { display: flex; flex-direction: column; gap: 12px; }
+.nt-acc { border: 1px solid var(--ds-hairline); border-radius: 12px; background: var(--ds-raised); overflow: hidden; }
+.nt-acc.is-open { background: var(--ds-white); }
+.nt-acc-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-height: 56px;
+    padding: 12px 16px;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.nt-acc-titles { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nt-acc-title { font-weight: 600; }
+.nt-acc-ar { color: var(--ds-ink-2); font-size: 13px; line-height: 20px; }
+.nt-acc-icon {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 28px;
+    height: 28px;
+    border: 1px solid var(--ds-hairline);
+    border-radius: 50%;
+    color: var(--ds-teal);
+    font-size: 16px;
+    line-height: 1;
+}
+
+.nt-steps { display: flex; flex-direction: column; gap: 18px; margin: 0; padding: 4px 16px 18px; list-style: none; }
+.nt-step { display: grid; grid-template-columns: 24px 1fr; gap: 10px; }
+.nt-step-n {
+    display: grid;
+    place-items: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--ds-raised);
+    color: var(--ds-ink-2);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+.nt-step-body { min-width: 0; }
+.nt-step-title { margin: 0; font-weight: 600; }
+.nt-step-detail { margin: 4px 0 0; color: var(--ds-ink-2); font-size: 14px; line-height: 22px; }
+.nt-step-ar { margin: 6px 0 0; color: var(--ds-ink-2); font-size: 13px; line-height: 20px; }
+
+.nt-cmd-block { margin-top: 10px; }
+.nt-cmd-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 6px; }
+.nt-cmd-os { margin: 0; color: var(--ds-ink-3); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+.nt-cmd { padding: 10px 12px; border: 1px solid var(--ds-hairline); border-radius: 8px; background: #0c0a09; }
+.nt-cmd-text {
+    display: block;
+    color: #eae4e0;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    line-height: 20px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+@media (min-width: 560px) {
+    .nt-cards { grid-template-columns: 1fr 1fr; }
+    .nt-needs { grid-template-columns: 1fr 1fr; }
+    .nt-tools { grid-template-columns: 1fr 1fr; }
+}
+
+@media (min-width: 768px) {
+    .nt-acc, .nt-hero { max-width: 752px; }
+    .nt-home-hero { padding: 32px 32px 24px; }
+    .nt-hero-art { max-width: 420px; }
+    .nt-bits { max-width: 620px; }
+}
+
+/* ---------------------------------------------------------------- */
+/* Standalone build: the tokens and controls the viewer used to give */
+/* us, so the site also runs from a plain folder or static host.     */
+/* ---------------------------------------------------------------- */
+:root {
+    --ds-page: var(--nt-bg);
+    --ds-ink: var(--nt-ink);
+    --ds-white: #ffffff;
+    --ds-red: #ff6f78;
+    --ds-ink-3: var(--nt-ink-3);
+    --ds-ink-4: #6d625c;
+    --ds-font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --ds-font-text: var(--ds-font-display);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+body {
+    margin: 0;
+    background: var(--nt-bg);
+    color: var(--nt-ink);
+    font-family: var(--ds-font-text);
+    font-size: 16px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+}
+a { color: inherit; }
+
+.nt-shell {
+    width: 100%;
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 18px 18px 64px;
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+.nt-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; }
+.nt-tabs::-webkit-scrollbar { display: none; }
+.nt-tabs a { flex: 0 0 auto; }
+
+.nt-input {
+    width: 100%;
+    min-height: 48px;
+    padding: 12px 14px;
+    border: 1px solid var(--nt-line);
+    border-radius: 12px;
+    background: var(--nt-raised);
+    color: var(--nt-ink);
+    font: inherit;
+    font-size: 16px;
+}
+.nt-input:focus { outline: 2px solid var(--nt-teal); outline-offset: 1px; }
+/* A placeholder is a hint, not a value: clearly fainter than typed text, and
+   still readable on both backgrounds. */
+.nt-input::placeholder { color: var(--nt-placeholder); opacity: 1; }
+.nt-idle { margin: 0; padding: 14px 16px; border: 1px dashed var(--nt-line-2); border-radius: 12px; color: var(--nt-ink-3); font-size: 14px; line-height: 1.8; }
+/* The example is a hint, not a value: it goes away the moment the field has
+   focus, so nobody types next to text that looks like content. */
+.nt-input:focus::placeholder { color: transparent; }
+.nt-range { width: 100%; height: 36px; accent-color: var(--nt-teal); background: transparent; }
+
+.nt-btn {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid var(--nt-line);
+    border-radius: 999px;
+    background: var(--nt-raised);
+    color: var(--nt-ink);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.nt-btn:hover { border-color: var(--nt-ink-4); }
+.nt-btn.is-primary { border-color: var(--nt-teal); background: var(--nt-teal); color: #10201c; font-weight: 600; }
+.nt-btn:disabled { opacity: 0.45; cursor: default; }
+
+.nt-copy {
+    min-height: 32px;
+    padding: 0 10px;
+    border: 1px solid var(--nt-line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--nt-ink-2);
+    font: inherit;
+    font-size: 12px;
+    cursor: pointer;
+    flex: 0 0 auto;
+}
+.nt-copy.is-done { border-color: var(--nt-teal); color: var(--nt-teal); }
+
+/* Checklists */
+.nt-check-list { display: flex; flex-direction: column; gap: 8px; }
+.nt-check {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    padding: 12px 14px;
+    border: 1px solid var(--nt-line);
+    border-radius: 12px;
+    background: var(--nt-raised);
+    cursor: pointer;
+}
+.nt-check input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--nt-teal); flex: 0 0 auto; }
+.nt-check.is-done { opacity: 0.55; }
+.nt-check.is-done .nt-check-text { text-decoration: line-through; }
+.nt-check-text { flex: 1 1 auto; display: flex; flex-wrap: wrap; align-items: baseline; text-align: right; font-size: 15px; line-height: 1.45; }
+.nt-check-colon { margin-inline-end: 4px; }
+.nt-check-ar { flex: 1 1 0%; min-width: 0; }
+
+.nt-progress { display: flex; align-items: center; gap: 10px; }
+.nt-bar { flex: 1 1 auto; height: 8px; border-radius: 999px; background: var(--nt-line); overflow: hidden; direction: rtl; }
+.nt-bar > i { display: block; height: 100%; background: var(--nt-teal); transition: width 0.25s ease; }
+.nt-bar-label { font-size: 13px; color: var(--nt-ink-3); font-variant-numeric: tabular-nums; }
+
+/* Password */
+.nt-pass {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 20px;
+    line-height: 1.4;
+    word-break: break-all;
+    color: var(--nt-ink);
+    margin: 0;
+}
+.nt-strength { display: flex; flex-direction: column; gap: 6px; }
+.nt-strength-track { height: 6px; border-radius: 999px; background: var(--nt-line); overflow: hidden; }
+.nt-strength-track > i { display: block; height: 100%; transition: width 0.2s ease; }
+.nt-tone-weak > i { background: var(--nt-coral); }
+.nt-tone-fair > i { background: var(--nt-amber); }
+.nt-tone-strong > i { background: var(--nt-teal); }
+.nt-tone-very > i { background: var(--nt-teal); }
+
+/* Small toggle chips */
+.nt-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.nt-chip {
+    min-height: 40px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--nt-line);
+    background: transparent;
+    color: var(--nt-ink-2);
+    font: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+.nt-chip.is-on { border-color: var(--nt-teal); background: var(--nt-teal); color: #10201c; font-weight: 600; }
+
+/* Quiz */
+.nt-quiz-head { display: flex; flex-direction: column; gap: 12px; }
+.nt-opts { display: flex; flex-direction: column; gap: 10px; }
+.nt-opt {
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    width: 100%;
+    min-height: 56px;
+    padding: 14px 16px;
+    border: 1px solid var(--nt-line);
+    border-radius: 14px;
+    background: var(--nt-raised);
+    color: var(--nt-ink);
+    font: inherit;
+    font-size: 16px;
+    line-height: 1.4;
+    text-align: start;
+    cursor: pointer;
+}
+.nt-opt:hover { border-color: var(--nt-ink-4); }
+.nt-opt-key {
+    flex: 0 0 auto;
+    width: 24px;
+    height: 24px;
+    border-radius: 8px;
+    background: var(--nt-line);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    color: var(--nt-ink-2);
+}
+.nt-opt.is-right { border-color: var(--nt-teal); background: rgba(111, 194, 173, 0.14); }
+.nt-opt.is-right .nt-opt-key { background: var(--nt-teal); color: #10201c; }
+.nt-opt.is-wrong { border-color: var(--nt-coral); background: rgba(239, 138, 122, 0.13); }
+.nt-opt.is-wrong .nt-opt-key { background: var(--nt-coral); color: #24100c; }
+.nt-opt:disabled { cursor: default; }
+.nt-review-item {
+    border: 1px solid var(--nt-line);
+    border-radius: 12px;
+    padding: 14px;
+    background: var(--nt-raised);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.nt-score { font-family: var(--ds-font-display); font-size: 44px; line-height: 1; letter-spacing: -0.03em; }
+/* Fractions are laid out by flexbox, not by the bidi algorithm, so an
+   Arabic-Indic 9 / 10 never renders as 10 / 9. */
+.nt-frac { display: inline-flex; align-items: baseline; gap: 0.3em; direction: ltr; unicode-bidi: isolate; font-variant-numeric: tabular-nums; }
+.nt-frac-bar { opacity: 0.55; }
+.nt-score .nt-frac { gap: 0.16em; }
+.nt-quiz-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    padding: 16px;
+    border: 1px solid var(--nt-line);
+    border-radius: 14px;
+    background: var(--nt-raised);
+    color: var(--nt-ink);
+    font: inherit;
+    text-align: start;
+    cursor: pointer;
+}
+.nt-quiz-row:hover { border-color: var(--nt-ink-4); }
+.nt-quiz-row.is-locked { opacity: 0.55; cursor: default; }
+
+/* ------------------------------------------------------------------ */
+/* Design system: one accent, a 4/8 spacing scale, one motion language */
+/* ------------------------------------------------------------------ */
+:root {
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+    --r-card: 16px;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.4), 0 10px 28px rgba(0, 0, 0, 0.28);
+    --ease: cubic-bezier(0.2, 0.7, 0.3, 1);
+    --t-press: 140ms;
+    --t-ui: 200ms;
+    --t-page: 320ms;
+}
+
+/* One accent for the whole site: teal. Amber is attention, coral is an error. */
+.nt-tool,
+.nt-tool.nt-accent-teal,
+.nt-tool.nt-accent-indigo,
+.nt-tool.nt-accent-amber,
+.nt-tool.nt-accent-coral {
+    --accent: var(--nt-teal);
+    --accent-wash: rgba(111, 194, 173, 0.12);
+}
+
+.nt-main { display: flex; flex-direction: column; gap: var(--sp-5); }
+.nt-main.is-entering { animation: nt-page-in var(--t-page) var(--ease) both; }
+@keyframes nt-page-in {
+    from { opacity: 1; transform: translateY(10px); }
+    to { opacity: 1; transform: none; }
+}
+
+.nt-brand-mark {
+    width: 10px;
+    height: 10px;
+    border-radius: 3px;
+    background: var(--nt-teal);
+    box-shadow: 0 0 0 4px rgba(111, 194, 173, 0.15);
+    align-self: center;
+}
+
+.nt-page-head { display: flex; flex-direction: column; gap: var(--sp-2); }
+.nt-page-title {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-size: 26px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+}
+.nt-page-fact { margin: 0; color: var(--nt-teal); font-size: 13px; letter-spacing: 0.02em; }
+.lat { unicode-bidi: isolate; direction: ltr; display: inline; white-space: nowrap; }
+.nt-page-en { margin: 0; color: var(--nt-ink-3); font-size: 13px; word-spacing: 0.09em; }
+.nt-page-head[dir="rtl"] .nt-page-en { text-align: right; }
+.nt-page-example { margin-top: var(--sp-3); display: flex; gap: 8px; }
+.nt-page-intro { margin: 0; color: var(--nt-ink-2); font-size: 15px; line-height: 1.6; }
+
+.nt-group { display: flex; flex-direction: column; gap: var(--sp-3); }
+.nt-group-label {
+    margin: 0;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--nt-ink-3);
+}
+.nt-group-title {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-size: 20px;
+    letter-spacing: -0.01em;
+}
+
+.nt-row-actions { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+
+/* Press and hover: one feel for every control. */
+.nt-btn, .nt-copy, .nt-chip, .nt-opt, .nt-add, .nt-switch-btn, .nt-step-btn,
+.nt-tabs a, .nt-tool, .nt-quiz-row, .nt-acc-head {
+    transition:
+        transform var(--t-press) var(--ease),
+        background-color var(--t-ui) var(--ease),
+        border-color var(--t-ui) var(--ease),
+        color var(--t-ui) var(--ease),
+        box-shadow var(--t-ui) var(--ease);
+}
+.nt-btn:active, .nt-chip:active, .nt-add:active, .nt-switch-btn:active,
+.nt-step-btn:active, .nt-tabs a:active, .nt-copy:active, .nt-quiz-row:active,
+.nt-acc-head:active, .nt-opt:active {
+    transform: scale(0.97);
+}
+.nt-card, .nt-tool {
+    transition: transform var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease), box-shadow var(--t-ui) var(--ease);
+}
+.nt-tool:hover { transform: translateY(-2px); box-shadow: var(--shadow-card); border-color: rgba(111, 194, 173, 0.35); }
+.nt-card:hover { border-color: rgba(245, 239, 235, 0.14); }
+.nt-copy.is-done { animation: nt-pop 320ms var(--ease); }
+@keyframes nt-pop {
+    0% { transform: scale(1); }
+    40% { transform: scale(1.12); }
+    100% { transform: scale(1); }
+}
+.nt-opt:not(:disabled):hover { transform: translateY(-1px); }
+
+/* The hero: a slow gradient drift behind an animated network. */
+.nt-home-hero { position: relative; overflow: hidden; }
+.nt-home-hero::before {
+    content: '';
+    position: absolute;
+    inset: -40% -20% auto -20%;
+    height: 140%;
+    background:
+        radial-gradient(55% 55% at 28% 18%, rgba(111, 194, 173, 0.20), transparent 70%),
+        radial-gradient(45% 45% at 78% 0%, rgba(232, 178, 95, 0.10), transparent 72%);
+    animation: nt-drift 22s var(--ease) infinite alternate;
+    pointer-events: none;
+}
+@keyframes nt-drift {
+    from { transform: translate3d(-2%, -1%, 0) scale(1); }
+    to { transform: translate3d(2%, 2%, 0) scale(1.08); }
+}
+.nt-hero-art { position: relative; max-width: 420px; margin: 0 auto; width: 100%; }
+.nt-hero-art svg { display: block; width: 100%; height: auto; }
+.nt-dashes path {
+    stroke-dasharray: 8 118;
+    animation: nt-flow 3.2s linear infinite;
+}
+.nt-dashes path:nth-child(2) { animation-delay: 0.5s; }
+.nt-dashes path:nth-child(3) { animation-delay: 1s; }
+.nt-dashes path:nth-child(4) { animation-delay: 1.5s; }
+.nt-dashes path:nth-child(5) { animation-delay: 2s; }
+.nt-dashes path:nth-child(6) { animation-delay: 2.5s; }
+@keyframes nt-flow {
+    from { stroke-dashoffset: 126; }
+    to { stroke-dashoffset: 0; }
+}
+.nt-pulse { animation: nt-beat 2.6s ease-in-out infinite; }
+@keyframes nt-beat {
+    0%, 100% { opacity: 0.45; }
+    50% { opacity: 1; }
+}
+
+.nt-foot {
+    margin-top: var(--sp-4);
+    padding-top: var(--sp-4);
+    border-top: 1px solid var(--nt-line);
+    color: var(--nt-ink-3);
+    font-size: 12px;
+    text-align: center;
+}
+.nt-foot p { margin: 0; }
+
+.nt-question { font-size: 19px; line-height: 1.4; margin: 0 0 var(--sp-2); }
+.nt-error-card .nt-steps { margin-top: var(--sp-2); }
+
+@media (min-width: 768px) {
+    .nt-shell { padding: 32px 32px 64px; gap: var(--sp-6); }
+    .nt-page-title { font-size: 34px; }
+    .nt-page-example { margin-top: var(--sp-3); display: flex; gap: 8px; }
+.nt-page-intro { font-size: 16px; }
+    .nt-group-title { font-size: 24px; }
+    .nt-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 359px) {
+    .nt-shell { padding: 14px 12px 48px; }
+    .nt-page-title { font-size: 23px; }
+    .nt-tabs a { padding: 0 12px; font-size: 13px; }
+    .nt-card { padding: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.001ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.001ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Final palette and motion spec. Overrides everything above.          */
+/* ------------------------------------------------------------------ */
+:root {
+    --nt-bg: var(--nt-bg);
+    --nt-surface: var(--nt-surface);
+    --nt-raised: var(--nt-surface);
+    --nt-line: var(--nt-line);
+    --nt-ink: var(--nt-ink);
+    --nt-ink-2: var(--nt-ink-2);
+    --nt-ink-3: var(--nt-ink-2);
+    --nt-teal: var(--nt-teal);
+    --nt-indigo: #818cf8;
+    --nt-amber: #fbbf24;
+    --nt-coral: var(--nt-error);
+    --nt-success: var(--nt-success);
+
+    --ds-background-1: var(--nt-surface);
+    --ds-background-2: var(--nt-bg);
+    --ds-background-3: var(--nt-hover);
+    --ds-foreground-1: var(--nt-ink);
+    --ds-foreground-2: var(--nt-ink-2);
+    --ds-foreground-3: var(--nt-ink-2);
+    --ds-foreground-4: rgba(230, 237, 247, 0.18);
+    --ds-foreground-5: rgba(230, 237, 247, 0.06);
+    --ds-hairline: var(--nt-line);
+    --ds-muted: var(--nt-surface);
+    --ds-success: var(--nt-success);
+    --ds-success-wash: rgba(52, 211, 153, 0.14);
+    --ds-danger: var(--nt-error);
+    --ds-danger-wash: var(--nt-error-wash);
+
+    --r-card: 16px;
+    --r-btn: 12px;
+    --shadow-card: 0 1px 2px rgba(0, 0, 0, 0.45), 0 8px 24px rgba(0, 0, 0, 0.28);
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-press: 200ms;
+    --t-ui: 240ms;
+    --t-page: 260ms;
+    --t-reveal: 280ms;
+}
+
+body { background: var(--nt-bg); color: var(--nt-ink); }
+
+/* Sticky bar: name, section links, install button. */
+.nt-head {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    padding: 12px 0 8px;
+    margin: -12px 0 0;
+    background: rgba(11, 18, 32, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--nt-line);
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+.nt-brand-link { gap: 8px; }
+.nt-brand-name { font-size: 18px; font-weight: 600; }
+.nt-brand-ar { font-size: 13px; color: var(--nt-ink-2); }
+.nt-brand-mark { background: var(--nt-teal); box-shadow: 0 0 0 4px var(--nt-accent-wash); }
+.nt-tabs { order: 3; flex: 1 1 100%; }
+.nt-tabs a {
+    min-height: 36px;
+    padding: 0 12px;
+    border-radius: var(--r-btn);
+    border-color: var(--nt-line);
+    color: var(--nt-ink-2);
+    font-size: 13px;
+}
+.nt-tabs a:hover { color: var(--nt-ink); border-color: var(--nt-line-2); }
+.nt-tabs a[aria-current="page"] {
+    border-color: var(--nt-teal);
+    background: var(--nt-accent-wash);
+    color: var(--nt-teal);
+    font-weight: 600;
+}
+.nt-install {
+    margin-left: auto;
+    min-height: 36px;
+    padding: 0 14px;
+    border-radius: var(--r-btn);
+    border: 1px solid var(--nt-teal);
+    background: transparent;
+    color: var(--nt-teal);
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--t-ui) var(--ease), transform var(--t-press) var(--ease);
+}
+.nt-install:hover { background: var(--nt-accent-wash); }
+.nt-install:active { transform: scale(0.97); }
+.nt-install[hidden] { display: none; }
+
+/* Type scale: hero 40, section 24, card 18, body 16, small 14, mono 15. */
+.nt-home-title {
+    font-family: var(--ds-font-display);
+    font-size: 40px;
+    line-height: 1.1;
+    letter-spacing: -0.03em;
+    margin: 0;
+}
+.nt-home-intro { font-size: 16px; color: var(--nt-ink-2); margin: 0; line-height: 1.6; }
+.nt-section-title { font-size: 24px; letter-spacing: -0.02em; margin: 0 0 16px; }
+.nt-page-title { font-size: 32px; }
+.nt-group-title { font-size: 24px; }
+.nt-tool-name { font-size: 18px; }
+.nt-card-value { font-size: 18px; }
+.nt-cmd-text, .nt-pass, .nt-bit { font-size: 15px; }
+.nt-card-label, .nt-field-label { font-size: 14px; }
+.nt-card-ar, .nt-step-ar, .nt-tool-line, .nt-card-use { font-size: 14px; }
+.nt-home-meta { font-size: 14px; color: var(--nt-ink-2); }
+
+/* Cards: 20 padding, 16 gap, 16 radius, quiet border. */
+.nt-card, .nt-tool, .nt-quiz-row, .nt-review-item, .nt-check {
+    padding: 20px;
+    border-radius: var(--r-card);
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+}
+.nt-cards, .nt-tools { gap: 16px; }
+/* One or two results: sized like a card, not stranded in one column of a grid. */
+.nt-cards.is-few { grid-template-columns: repeat(auto-fit, minmax(300px, 580px)); justify-content: start; }
+.nt-tool { padding: 20px; }
+.nt-tool:hover { background: var(--nt-hover); border-color: var(--nt-line-2); transform: translateY(-2px); box-shadow: var(--shadow-card); }
+.nt-card:hover { border-color: var(--nt-line-2); }
+.nt-check { padding: 16px; }
+.nt-quiz-row { padding: 16px 20px; }
+
+.nt-btn, .nt-copy, .nt-chip, .nt-switch-btn, .nt-add, .nt-opt, .nt-install { border-radius: var(--r-btn); }
+.nt-btn { border-color: var(--nt-line); background: var(--nt-surface); }
+.nt-btn.is-primary, .nt-add, .nt-switch-btn.is-on, .nt-chip.is-on {
+    border-color: var(--nt-teal);
+    background: var(--nt-accent-wash);
+    color: var(--nt-teal);
+}
+.nt-add, .nt-switch-btn { border-radius: var(--r-btn); }
+.nt-chip.is-on { font-weight: 600; }
+.nt-input, .nt-opt { border-radius: var(--r-btn); }
+.nt-input { background: var(--nt-bg); border-color: var(--nt-line); }
+.nt-input:focus { outline: 2px solid var(--nt-accent-ring); outline-offset: 1px; }
+.nt-opt { background: var(--nt-surface); }
+.nt-opt:hover { background: var(--nt-hover); }
+.nt-opt.is-right { border-color: var(--nt-success); background: var(--nt-success-wash); }
+.nt-opt.is-right .nt-opt-key { background: var(--nt-success); color: var(--nt-on-accent); }
+.nt-opt.is-wrong { border-color: var(--nt-error); background: var(--nt-error-wash); }
+.nt-opt.is-wrong .nt-opt-key { background: var(--nt-error); color: var(--nt-on-accent); }
+.nt-tone-weak > i { background: var(--nt-error); }
+.nt-tone-fair > i { background: #fbbf24; }
+.nt-tone-strong > i, .nt-tone-very > i { background: var(--nt-success); }
+.nt-bar > i { background: var(--nt-teal); }
+.nt-copy { border-radius: 8px; }
+.nt-error { border-color: var(--nt-error); background: var(--nt-error-wash); }
+.nt-error-title { color: var(--nt-error); }
+.nt-hero {
+    border-radius: var(--r-card);
+    border: 1px solid var(--nt-line);
+    background: linear-gradient(140deg, var(--nt-accent-wash), rgba(129, 140, 248, 0.10));
+}
+.nt-hero-value { color: var(--nt-teal); }
+.nt-page-fact { color: var(--nt-teal); font-size: 14px; }
+.nt-legend-dot { background: var(--nt-teal); }
+.nt-bit.is-net { background: rgba(34, 211, 238, 0.18); color: var(--nt-teal); }
+.nt-brand-ar, .nt-tool-ar { color: var(--nt-ink-2); }
+.nt-tool-soon { color: #fbbf24; }
+
+/* Hero: static soft gradient, no looping motion. */
+.nt-home-hero {
+    padding: 32px 24px;
+    border-radius: var(--r-card);
+    border: 1px solid var(--nt-line);
+    background:
+        radial-gradient(70% 60% at 18% 0%, var(--nt-accent-wash), transparent 68%),
+        radial-gradient(60% 60% at 88% 8%, rgba(129, 140, 248, 0.14), transparent 70%),
+        var(--nt-surface);
+    animation: none;
+}
+.nt-home-hero::before { content: none; animation: none; }
+.nt-hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+.nt-hero-actions .nt-btn { min-height: 48px; padding: 0 20px; font-size: 15px; font-weight: 600; }
+.nt-hero-actions .nt-btn.is-primary { background: var(--nt-teal); border-color: var(--nt-teal); color: var(--nt-on-accent); }
+.nt-hero-art { max-width: 380px; }
+.nt-dashes path, .nt-pulse { animation: none; }
+
+/* Reveal on scroll, once. */
+.nt-reveal { opacity: 0; transform: translateY(12px); }
+.nt-reveal.is-in { opacity: 1; transform: none; transition: opacity var(--t-reveal) var(--ease), transform var(--t-reveal) var(--ease); }
+.nt-main.is-entering { animation: nt-page-in var(--t-page) var(--ease) both; }
+
+@media (max-width: 767px) {
+    .nt-home-title { font-size: 30px; }
+    .nt-page-title { font-size: 26px; }
+    .nt-section-title, .nt-group-title { font-size: 20px; }
+    .nt-shell { padding: 12px 16px 48px; }
+    .nt-card, .nt-tool { padding: 20px; }
+}
+@media (max-width: 359px) {
+    .nt-home-title { font-size: 26px; }
+    .nt-card, .nt-tool { padding: 16px; }
+}
+
+/* Fixes from the first live pass: links that look like buttons, and the
+   quiz rows where the Arabic label ran into the English one. */
+a.nt-btn, a.nt-btn:hover, a.nt-btn:visited { text-decoration: none; display: inline-flex; align-items: center; justify-content: center; }
+.nt-quiz-row .nt-tool-name,
+.nt-quiz-row .nt-tool-ar,
+.nt-quiz-row .nt-tool-line { display: block; }
+.nt-quiz-row .nt-tool-name { font-size: 17px; }
+.nt-quiz-row .nt-tool-line { font-size: 13px; color: var(--nt-ink-2); margin-top: 2px; }
+.nt-quiz-row > span:first-child { display: flex; flex-direction: column; gap: 2px; }
+.nt-hero-art { max-width: 440px; }
+
+/* Light-theme leftovers from the first build: controls that assumed a white page. */
+.nt-step-btn, .nt-remove {
+    background: var(--nt-surface);
+    color: var(--nt-teal);
+    border: 1px solid var(--nt-line);
+    border-radius: 12px;
+    font-size: 20px;
+    line-height: 1;
+}
+.nt-step-btn:hover, .nt-remove:hover { background: var(--nt-hover); border-color: var(--nt-line-2); }
+.nt-step-btn:disabled, .nt-remove:disabled { color: var(--nt-ink-3); }
+.nt-step-value { color: var(--nt-teal); }
+.nt-acc.is-open { background: var(--nt-surface); }
+.nt-acc-head { background: transparent; border: 0; }
+.nt-error { border-color: var(--nt-error); }
+.nt-error-title, .nt-error-text { color: var(--nt-error); }
+.nt-add { color: var(--nt-teal); border-color: var(--nt-line); background: transparent; min-height: 44px; border-radius: 12px; }
+.nt-add:hover { background: var(--nt-accent-wash); }
+.nt-switch-btn { border-radius: 12px; }
+.nt-opt-key { border-radius: 8px; background: var(--nt-hover); color: var(--nt-ink-2); }
+.nt-quiz-row .nt-tool-name { font-size: 17px; }
+.nt-quiz-row > span:last-child { color: var(--nt-teal); font-size: 13px; font-weight: 600; }
+.nt-hero { border-color: var(--nt-line); }
+.nt-empty { color: var(--nt-ink-2); font-size: 14px; }
+
+/* Bidi-safe stacking: Arabic and Latin never share a text node or a line. */
+.nt-quiz-text { display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.nt-quiz-row .nt-tool-ar { font-size: 13px; }
+.nt-section-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; }
+.nt-section-ar { font-size: 15px; color: var(--nt-ink-2); font-weight: 400; }
+.nt-tool-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
+.nt-tool-ar { font-size: 13px; }
+.nt-area { min-height: 120px; padding: 12px 14px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 14px; resize: vertical; }
+.nt-code {
+    margin: 0;
+    padding: 12px;
+    border-radius: 12px;
+    background: var(--nt-bg);
+    border: 1px solid var(--nt-line);
+    color: var(--nt-ink);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    white-space: pre-wrap;
+    word-break: break-all;
+    max-height: 320px;
+    overflow: auto;
+}
+
+/* -------------------------------------------------------------- */
+/* Theme tokens. One set of values per theme, same names, so the   */
+/* light theme is data and not a second stylesheet.                */
+/* -------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+    --nt-bg: #0b1220;
+    --nt-surface: #111a2e;
+    --nt-hover: #16223c;
+    --nt-line: #1e2a45;
+    --nt-line-2: #2b3a5c;
+    --nt-ink: #e6edf7;
+    --nt-ink-2: #93a4c3;
+    /* Faint text: hints, placeholders, counts, meta lines. #4b5a78 measured
+       2.5:1 on the card surface, too low to read comfortably; this is 5.2:1. */
+    --nt-ink-3: #7d8ea8;
+    --nt-placeholder: rgba(125, 142, 168, 0.5);
+    --nt-teal: #22d3ee;
+    --nt-indigo: #818cf8;
+    --nt-amber: #fbbf24;
+    --nt-coral: #f87171;
+    --nt-on-accent: #052a31;
+    --nt-success: #34d399;
+    --nt-error: #f87171;
+    --nt-success-wash: rgba(52, 211, 153, 0.12);
+    --nt-error-wash: rgba(248, 113, 113, 0.10);
+    --nt-accent-wash: rgba(34, 211, 238, 0.14);
+    --nt-accent-ring: rgba(34, 211, 238, 0.5);
+    --nt-header: rgba(11, 18, 32, 0.92);
+    --nt-code: #0b1220;
+    color-scheme: dark;
+}
+
+[data-theme="light"] {
+    --nt-bg: #f6f8fc;
+    --nt-surface: #ffffff;
+    --nt-hover: #eef3fa;
+    --nt-line: #d8e1ef;
+    --nt-line-2: #c3d0e4;
+    --nt-ink: #0f1b2d;
+    --nt-ink-2: #5b6b85;
+    --nt-ink-3: #8a99b0;
+    --nt-placeholder: rgba(138, 153, 176, 0.55);
+    --nt-teal: #0891b2;
+    --nt-indigo: #6366f1;
+    --nt-amber: #d97706;
+    --nt-coral: #dc2626;
+    --nt-on-accent: #ffffff;
+    --nt-success: #059669;
+    --nt-error: #dc2626;
+    --nt-success-wash: rgba(5, 150, 105, 0.12);
+    --nt-error-wash: rgba(220, 38, 38, 0.10);
+    --nt-accent-wash: rgba(8, 145, 178, 0.12);
+    --nt-accent-ring: rgba(8, 145, 178, 0.45);
+    --nt-header: rgba(246, 248, 252, 0.92);
+    --nt-code: #f1f5fb;
+    color-scheme: light;
+}
+
+body { background: var(--nt-bg); color: var(--nt-ink); }
+.nt-head { background: var(--nt-header); border-bottom: 1px solid var(--nt-line); }
+.nt-code { background: var(--nt-code); border-color: var(--nt-line); color: var(--nt-ink); }
+.nt-theme {
+    margin-left: 8px;
+    width: 36px;
+    height: 36px;
+    border-radius: 12px;
+    border: 1px solid var(--nt-line);
+    background: transparent;
+    color: var(--nt-ink-2);
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: background-color var(--t-ui) var(--ease), transform var(--t-press) var(--ease);
+}
+.nt-theme:hover { background: var(--nt-hover); color: var(--nt-ink); }
+.nt-theme:active { transform: scale(0.94); }
+.nt-install { margin-left: auto; }
+
+.nt-hero-art text { fill: var(--nt-ink-2); }
+.nt-hero-art .nt-pulse { fill: var(--nt-amber); }
+
+/* Guide pages: a calm reading column. */
+.nt-read { max-width: 720px; }
+.nt-prose {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.75;
+    color: var(--nt-ink);
+}
+.nt-read .nt-group { gap: 12px; }
+
+/* Section identity: one colour per section, on its heading and its icons. */
+[data-section="network"] { --section: var(--nt-teal); }
+[data-section="diagnosis"] { --section: var(--nt-success); }
+[data-section="developer"] { --section: var(--nt-indigo); }
+[data-section="quick"] { --section: var(--nt-amber); }
+.nt-section-title { color: var(--section, var(--nt-ink)); }
+.nt-section-title .nt-section-ar { color: var(--nt-ink-2); }
+.nt-tool-icon { color: var(--section, var(--nt-teal)); }
+.nt-tool-icon svg { width: 22px; height: 22px; }
+.nt-tool:hover { border-color: var(--section, var(--nt-line-2)); }
+
+/* The tab strip scrolls: say so with a soft fade at the trailing edge. */
+.nt-tabs {
+    -webkit-mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0, #000 calc(100% - 28px), transparent 100%);
+}
+
+/* Light theme: more contrast where it was washed out. */
+[data-theme="light"] .nt-card,
+[data-theme="light"] .nt-tool,
+[data-theme="light"] .nt-quiz-row,
+[data-theme="light"] .nt-review-item,
+[data-theme="light"] .nt-check {
+    box-shadow: 0 1px 2px rgba(15, 27, 45, 0.06), 0 10px 24px rgba(15, 27, 45, 0.06);
+    border-color: var(--nt-line);
+}
+[data-theme="light"] .nt-group-label,
+[data-theme="light"] .nt-card-label,
+[data-theme="light"] .nt-tool-ar,
+[data-theme="light"] .nt-field-hint,
+[data-theme="light"] .nt-card-ar { color: var(--nt-ink-2); }
+[data-theme="light"] .nt-home-hero {
+    background:
+        radial-gradient(70% 65% at 12% 0%, rgba(8, 145, 178, 0.22), transparent 66%),
+        radial-gradient(60% 60% at 92% 4%, rgba(99, 102, 241, 0.20), transparent 70%),
+        var(--nt-surface);
+}
+[data-theme="light"] .nt-links { stroke-opacity: 0.85; }
+[data-theme="light"] .nt-dashes { stroke-opacity: 0.95; }
+
+/* Icons take the section colour, not a shared accent. */
+.nt-tool .nt-tool-icon,
+[data-section] .nt-tool-icon {
+    color: var(--section, var(--nt-teal));
+    background: transparent;
+}
+.nt-tool .nt-tool-icon svg { stroke: currentColor; }
+
+/* Arabic headings on guide pages sit right, in line with their body text. */
+.nt-group-title[dir="rtl"], .nt-page-title[dir="rtl"] { text-align: right; }
+.nt-page-intro[dir="rtl"] { text-align: right; line-height: 1.75; }
+
+/* Guide page: a how-to that scans on a phone, not a document. */
+.nt-guide-head { display: flex; flex-direction: column; gap: 12px; }
+.nt-guide-title {
+    margin: 0;
+    font-family: var(--ds-font-display);
+    font-size: 30px;
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    text-align: right;
+}
+.nt-guide-summary { margin: 0; font-size: 16px; line-height: 1.7; color: var(--nt-ink-2); text-align: right; }
+.nt-guide-meta { display: flex; flex-wrap: wrap; gap: 10px; align-items: baseline; margin: 0; font-size: 13px; color: var(--nt-ink-2); }
+.nt-guide-meta-en { color: var(--nt-ink-3); }
+
+.nt-answer {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-teal);
+    background: var(--nt-accent-wash);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nt-answer-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--nt-teal); }
+.nt-answer-label-en { font-weight: 400; color: var(--nt-ink-2); font-size: 12px; }
+.nt-answer-text { margin: 0; font-size: 17px; line-height: 1.7; color: var(--nt-ink); text-align: right; }
+
+.nt-guide-block { display: flex; flex-direction: column; gap: 16px; }
+.nt-guide-h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-family: var(--ds-font-display); font-size: 20px; }
+.nt-guide-h2-en { font-size: 13px; font-weight: 400; color: var(--nt-ink-3); font-family: var(--ds-font-text); }
+
+.nt-step-cards { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.nt-step-card {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+}
+.nt-step-badge {
+    flex: 0 0 auto;
+    width: 30px;
+    height: 30px;
+    border-radius: 10px;
+    display: grid;
+    place-items: center;
+    background: var(--nt-accent-wash);
+    color: var(--nt-teal);
+    font-size: 14px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+}
+.nt-step-card-text { margin: 0; font-size: 16px; line-height: 1.75; color: var(--nt-ink); text-align: right; }
+
+.nt-why {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-hover);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.nt-why-text { margin: 0; font-size: 16px; line-height: 1.75; color: var(--nt-ink); text-align: right; }
+
+.nt-tool-cta {
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-start;
+}
+.nt-cta-label { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin: 0; font-size: 13px; font-weight: 600; color: var(--nt-teal); }
+.nt-cta-title { margin: 0; font-size: 16px; line-height: 1.6; text-align: right; }
+
+.nt-related { display: flex; flex-direction: column; gap: 8px; }
+.nt-related-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 16px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+    text-decoration: none;
+    color: inherit;
+}
+.nt-related-item:hover { background: var(--nt-hover); border-color: var(--nt-line-2); }
+.nt-related-title { font-size: 15px; text-align: right; }
+.nt-related-en { font-size: 12px; color: var(--nt-ink-3); }
+
+@media (min-width: 768px) {
+    .nt-guide-title { font-size: 34px; }
+    .nt-step-card { padding: 24px; }
+}
+
+/* Guide cards on the index: the answer line is clamped so a long answer cannot stretch a card. */
+.nt-tool-line.is-clamped {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* -------------------------------------------------------------- */
+/* Theme control: a labelled switch, not a lone glyph. It sits in */
+/* the header on every page, visibly apart from the install button. */
+/* -------------------------------------------------------------- */
+.nt-theme {
+    width: auto;
+    height: 36px;
+    margin-left: auto;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--nt-line-2);
+    background: var(--nt-surface);
+    color: var(--nt-ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+.nt-theme-icon { font-size: 14px; line-height: 1; }
+.nt-theme-opts { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.nt-theme-opt { color: var(--nt-ink-3); }
+.nt-theme-opt.is-on { color: var(--nt-ink); font-weight: 700; }
+.nt-theme-sep { color: var(--nt-ink-3); }
+.nt-install { margin-left: 8px; }
+
+/* What this is: the ten-second explanation above the tool cards. */
+.nt-what {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border-radius: 20px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+}
+.nt-what-title { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-family: var(--ds-font-display); font-size: 21px; }
+.nt-what-title-en { font-size: 13px; font-weight: 400; color: var(--nt-ink-3); font-family: var(--ds-font-text); }
+.nt-what-lead { margin: 0; font-size: 16px; line-height: 1.8; color: var(--nt-ink); text-align: right; }
+.nt-what-lead-en { margin: 0; font-size: 14px; line-height: 1.65; color: var(--nt-ink-2); }
+.nt-what-points { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 12px; }
+.nt-what-point {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 16px;
+    border-radius: 14px;
+    background: var(--nt-hover);
+    border: 1px solid var(--nt-line);
+}
+.nt-what-point-title { font-size: 14px; font-weight: 600; color: var(--nt-ink); }
+.nt-what-point-line { font-size: 14px; line-height: 1.7; color: var(--nt-ink-2); text-align: right; }
+
+@media (min-width: 560px) {
+    .nt-what-points { grid-template-columns: 1fr 1fr; }
+    .nt-what { padding: 26px; }
+}
+
+/* -------------------------------------------------------------- */
+/* Laptop widths: use the room instead of stretching a phone layout. */
+/* -------------------------------------------------------------- */
+@media (min-width: 1100px) {
+    .nt-shell { max-width: 1200px; padding: 24px 32px 72px; gap: 28px; }
+    .nt-tools { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nt-what-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nt-what-lead-en { max-width: 70ch; }
+    .nt-read { max-width: 760px; margin-inline: auto; }
+    .nt-home-title { font-size: 48px; }
+    .nt-home-hero { padding: 40px 40px 32px; }
+    .nt-hero { max-width: 860px; }
+    .nt-cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (min-width: 1440px) {
+    .nt-shell { max-width: 1320px; }
+    .nt-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Hero, compact: title, one line, two buttons, and the first tools already on screen. */
+.nt-home-hero { padding: 22px 20px 18px; gap: 10px; }
+.nt-home-title { font-size: 27px; line-height: 1.3; text-align: right; letter-spacing: 0; }
+.nt-home-intro { font-size: 14px; line-height: 1.65; text-align: right; }
+.nt-home-hero .nt-hero-art { display: none; }
+.nt-hero-actions { margin-top: 2px; }
+.nt-hero-actions .nt-btn { min-height: 44px; padding: 0 16px; font-size: 14px; }
+.nt-home .nt-section:first-of-type { margin-top: 0; }
+
+@media (min-width: 768px) {
+    .nt-home-hero { padding: 30px 32px 24px; gap: 12px; }
+    .nt-home-title { font-size: 40px; line-height: 1.15; letter-spacing: -0.02em; }
+    .nt-home-intro { font-size: 16px; max-width: 60ch; }
+    .nt-home-hero .nt-hero-art { display: block; }
+}
+
+/* Breathing room under the hero buttons so nothing looks clipped. */
+.nt-home-hero { padding-bottom: 26px; }
+.nt-home .nt-section:first-of-type { margin-top: 2px; }
+
+/* 320: the two header controls must fit side by side without clipping. */
+@media (max-width: 359px) {
+    .nt-head { gap: 8px; }
+    .nt-theme { padding: 0 10px; font-size: 12px; gap: 6px; }
+    .nt-install { padding: 0 10px; font-size: 12px; margin-left: 6px; }
+}
+
+/* Laptop hero: text on the right, the network art on the left, one screen tall. */
+@media (min-width: 1100px) {
+    .nt-home-hero {
+        display: grid;
+        grid-template-columns: 0.85fr 1.15fr;
+        align-items: center;
+        column-gap: 32px;
+        row-gap: 12px;
+        padding: 34px 40px;
+    }
+    .nt-home-hero > * { grid-column: 2; }
+    .nt-home-hero .nt-hero-art {
+        grid-column: 1;
+        grid-row: 1 / span 4;
+        display: block;
+        margin: 0;
+        max-width: 380px;
+        justify-self: center;
+    }
+    .nt-home-hero .nt-eyebrow,
+    .nt-home-title,
+    .nt-home-intro { text-align: right; }
+    .nt-home-hero .nt-hero-actions { justify-content: flex-end; }
+}
+
+/* Arabic-first rows: put the Arabic word at the right edge, English after it. */
+.nt-guide-h2,
+.nt-answer-label,
+.nt-cta-label,
+.nt-what-title,
+.nt-guide-meta { direction: rtl; }
+.nt-guide-h2, .nt-answer-label, .nt-cta-label, .nt-what-title { justify-content: flex-start; }
+
+/* A numbered step in an Arabic page starts at the right. */
+.nt-step-card { direction: rtl; }
+
+/* Breathing room between a page's intro and its first step label. */
+.nt-page-head { margin-bottom: 6px; }
+.nt-group-label { margin-bottom: 2px; }
+
+/* Copy buttons size to their label instead of stretching across a stacked card. */
+.nt-copy { align-self: flex-start; }
+
+/* -------------------------------------------------------------- */
+/* Home as an index page: what the site is, the four sections, the */
+/* six tools people come for, then the quiz and the guides.        */
+/* -------------------------------------------------------------- */
+.nt-home-hero-lead { padding: 18px 18px 16px; gap: 8px; }
+.nt-home-hero-lead .nt-hero-art { display: none; }
+.nt-home-title { font-size: 26px; }
+
+.nt-home-block { display: flex; flex-direction: column; gap: 12px; }
+.nt-home-h2 { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin: 0; font-family: var(--ds-font-display); font-size: 19px; direction: rtl; justify-content: flex-start; }
+.nt-home-h2-en { font-size: 12px; font-weight: 400; color: var(--nt-ink-3); font-family: var(--ds-font-text); }
+
+.nt-sections { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.nt-section-card {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease);
+}
+.nt-section-card:hover { border-color: var(--section, var(--nt-line-2)); background: var(--nt-hover); }
+.nt-section-card-title { font-size: 15px; font-weight: 600; color: var(--section, var(--nt-ink)); text-align: right; }
+.nt-section-card-en { font-size: 11px; color: var(--nt-ink-3); }
+.nt-section-card-line { font-size: 12.5px; line-height: 1.55; color: var(--nt-ink-2); text-align: right; }
+.nt-section-card-count { margin-top: auto; padding-top: 6px; font-size: 11px; color: var(--nt-ink-3); text-align: right; }
+
+.nt-short-list { display: flex; flex-direction: column; gap: 8px; }
+.nt-short-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease);
+}
+.nt-short-row:hover { border-color: var(--nt-line-2); background: var(--nt-hover); }
+.nt-short-icon { flex: 0 0 auto; display: grid; place-items: center; color: var(--nt-teal); }
+.nt-short-icon svg { width: 18px; height: 18px; }
+.nt-short-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nt-short-title { font-size: 14px; font-weight: 600; text-align: right; }
+.nt-short-line { font-size: 12.5px; line-height: 1.5; color: var(--nt-ink-2); text-align: right; }
+.nt-short-arrow { margin-left: auto; color: var(--nt-ink-3); font-size: 18px; }
+
+.nt-trust {
+    margin: 4px 0 0;
+    padding: 14px 16px;
+    border-radius: 12px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-hover);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--nt-ink-2);
+    text-align: right;
+}
+
+@media (min-width: 700px) {
+    .nt-home-title { font-size: 34px; }
+    .nt-sections { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .nt-short-list { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .nt-home-block { gap: 14px; }
+    .nt-home-h2 { font-size: 22px; }
+}
+@media (min-width: 1100px) {
+    .nt-home-title { font-size: 40px; }
+    .nt-section-card { padding: 18px; }
+    .nt-section-card-title { font-size: 16px; }
+    .nt-section-card-line { font-size: 13.5px; }
+}
+
+/* -------------------------------------------------------------- */
+/* Home, final shape: title and two buttons, four section cards,  */
+/* six tools, the quiz beside the guides, the site copy last.      */
+/* -------------------------------------------------------------- */
+.nt-home { display: flex; flex-direction: column; gap: 48px; }
+
+/* Hero: the title is the page, the buttons are the two ways in. */
+.nt-hero-v2 { display: flex; flex-direction: column; gap: 12px; padding: 20px 18px; }
+.nt-hero-v2 > * { grid-column: auto; }
+.nt-hero-v2 .nt-home-title {
+    margin: 0;
+    font-size: 32px;
+    line-height: 1.28;
+    letter-spacing: -0.01em;
+    text-align: right;
+}
+.nt-hero-v2 .nt-home-intro { margin: 0; font-size: 15px; line-height: 1.7; text-align: right; color: var(--nt-ink-2); }
+.nt-hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
+.nt-hero-actions .nt-btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
+
+/* Section cards: a line icon on a tint of its own colour, a name, a line. */
+.nt-sections { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.nt-section-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease), transform var(--t-ui) var(--ease);
+}
+.nt-section-card:hover { border-color: var(--sec); background: var(--nt-hover); transform: translateY(-2px); }
+.nt-sec-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    background: var(--sec-wash);
+    color: var(--sec);
+}
+.nt-sec-icon svg { width: 22px; height: 22px; }
+.nt-section-card-title { font-size: 18px; font-weight: 600; line-height: 1.35; color: var(--sec); text-align: right; }
+.nt-section-card-line { font-size: 14px; line-height: 1.6; color: var(--nt-ink-2); text-align: right; }
+.nt-section-card-arrow { position: absolute; top: 16px; left: 16px; color: var(--nt-ink-3); font-size: 18px; line-height: 1; }
+
+.nt-sec-network { --sec: #22d3ee; --sec-wash: rgba(34, 211, 238, 0.14); }
+.nt-sec-diagnosis { --sec: #34d399; --sec-wash: rgba(52, 211, 153, 0.14); }
+.nt-sec-developer { --sec: #818cf8; --sec-wash: rgba(129, 140, 248, 0.14); }
+.nt-sec-quick { --sec: #fbbf24; --sec-wash: rgba(251, 191, 36, 0.14); }
+[data-theme="light"] .nt-sec-network { --sec: #0891b2; --sec-wash: rgba(8, 145, 178, 0.10); }
+[data-theme="light"] .nt-sec-diagnosis { --sec: #059669; --sec-wash: rgba(5, 150, 105, 0.10); }
+[data-theme="light"] .nt-sec-developer { --sec: #6366f1; --sec-wash: rgba(99, 102, 241, 0.10); }
+[data-theme="light"] .nt-sec-quick { --sec: #d97706; --sec-wash: rgba(217, 119, 6, 0.10); }
+
+/* The six tools: smaller than a section card, a row of two or three. */
+.nt-top-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.nt-top-card {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 16px;
+    border-radius: 14px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+    text-decoration: none;
+    color: inherit;
+    transition: border-color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease);
+}
+.nt-top-card:hover { border-color: var(--nt-teal); background: var(--nt-hover); }
+.nt-top-icon { width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; background: var(--nt-accent-wash); color: var(--nt-teal); }
+.nt-top-icon svg { width: 18px; height: 18px; }
+.nt-top-name { font-size: 15px; font-weight: 600; text-align: right; }
+.nt-top-line { font-size: 13px; line-height: 1.55; color: var(--nt-ink-2); text-align: right; }
+
+/* Quiz and guides: two blocks, side by side once there is room. */
+.nt-pair { display: grid; gap: 14px; }
+.nt-big {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 22px;
+    border-radius: 16px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+}
+.nt-big-quiz { border-color: rgba(34, 211, 238, 0.35); background: linear-gradient(180deg, var(--nt-accent-wash) 0%, var(--nt-surface) 70%); }
+.nt-big-title { margin: 0; font-family: var(--ds-font-display); font-size: 19px; line-height: 1.4; text-align: right; }
+.nt-big-line { margin: 0; font-size: 14px; line-height: 1.65; color: var(--nt-ink-2); text-align: right; }
+.nt-big-btn { align-self: flex-start; min-height: 44px; padding: 0 22px; font-size: 15px; font-weight: 600; margin-top: 2px; }
+.nt-big-links { display: flex; flex-direction: column; }
+.nt-big-link {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 0;
+    border-top: 1px solid var(--nt-line);
+    text-decoration: none;
+    color: inherit;
+}
+.nt-big-link:first-child { border-top: 0; padding-top: 4px; }
+.nt-big-link:hover .nt-big-link-title { color: var(--nt-teal); }
+.nt-big-link-title { font-size: 15px; line-height: 1.5; text-align: right; }
+.nt-big-link-arrow { margin-inline-start: auto; color: var(--nt-ink-3); font-size: 17px; }
+.nt-big-link.is-more .nt-big-link-title { font-size: 14px; color: var(--nt-teal); }
+
+/* A tool card, Arabic first: the English name is the small line under it. */
+.nt-tool-name { font-size: 18px; text-align: right; }
+.nt-tool-en { font-size: 12px; color: var(--nt-ink-3); }
+.nt-tool-line { text-align: right; }
+
+@media (min-width: 480px) {
+    .nt-hero-v2 { padding: 26px 24px; }
+}
+@media (min-width: 900px) {
+    .nt-home { gap: 48px; }
+    .nt-hero-v2 { padding: 34px 36px 30px; }
+    .nt-hero-v2 .nt-home-title { font-size: 40px; line-height: 1.18; }
+    .nt-hero-v2 .nt-home-intro { font-size: 17px; max-width: 64ch; }
+    .nt-sections { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; }
+    .nt-top-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .nt-pair { grid-template-columns: 1fr 1fr; align-items: start; }
+    .nt-home-h2 { font-size: 22px; }
+}
+@media (min-width: 1100px) {
+    .nt-shell { max-width: 1100px; }
+    .nt-hero-v2 { display: flex; grid-template-columns: none; column-gap: 0; row-gap: 12px; }
+    .nt-hero-v2 .nt-home-title, .nt-hero-v2 .nt-home-intro { text-align: right; }
+    .nt-hero-actions { justify-content: flex-start; }
+    .nt-section-card { padding: 20px; }
+}
+@media (min-width: 1440px) {
+    .nt-shell { max-width: 1100px; }
+}
+
+/* Phone: the four section links and the two hero buttons each fit one row. */
+@media (max-width: 479px) {
+    .nt-tabs { gap: 6px; }
+    .nt-tabs a { font-size: 12px; padding: 0 9px; min-height: 34px; }
+    .nt-hero-actions { gap: 8px; }
+    .nt-hero-actions .nt-btn { flex: 1 1 0; min-width: 0; padding: 0 10px; font-size: 14px; white-space: nowrap; }
+}
+
+/* -------------------------------------------------------------- */
+/* The owner: a face, a name, two lines, and the CV to take away.  */
+/* -------------------------------------------------------------- */
+.nt-owner {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 16px;
+    padding: 24px 20px;
+    border-radius: 20px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-surface);
+}
+.nt-owner-photo {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid var(--nt-line-2);
+    background: var(--nt-hover);
+    flex: none;
+}
+.nt-owner-body { display: flex; flex-direction: column; gap: 6px; align-items: center; min-width: 0; }
+.nt-owner-name { margin: 0; font-family: var(--ds-font-display); font-size: 22px; line-height: 1.3; color: var(--nt-ink); }
+.nt-owner-role { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--nt-teal); text-align: center; }
+.nt-owner-bio { margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: var(--nt-ink-2); text-align: center; max-width: 58ch; }
+.nt-owner-actions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+.nt-owner-actions .nt-btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
+
+@media (min-width: 700px) {
+    .nt-owner { flex-direction: row; direction: rtl; align-items: center; gap: 22px; padding: 28px; }
+    .nt-owner-body { align-items: flex-start; }
+    .nt-owner-name, .nt-owner-role, .nt-owner-bio { text-align: right; }
+    .nt-owner-actions { justify-content: flex-start; margin-inline-start: auto; }
+}
+
+/* Owner block, final: face beside the name, the site in two lines, two buttons. */
+.nt-owner { display: flex; flex-direction: column; gap: 16px; padding: 22px 20px; }
+.nt-owner-head { display: flex; align-items: center; gap: 16px; direction: rtl; }
+.nt-owner-id { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.nt-owner-name { margin: 0; font-family: var(--ds-font-display); font-size: 22px; line-height: 1.3; color: var(--nt-ink); text-align: right; }
+.nt-owner-role { margin: 0; font-size: 13px; line-height: 1.5; color: var(--nt-teal); text-align: right; }
+.nt-owner-bio { margin: 0; font-size: 15px; line-height: 1.85; color: var(--nt-ink-2); text-align: right; }
+.nt-owner-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.nt-owner-actions .nt-btn { min-height: 46px; padding: 0 18px; font-size: 15px; }
+
+/* Footer link to the small about page. */
+.nt-foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 8px; }
+.nt-foot-link { color: var(--nt-ink-2); text-decoration: none; border-bottom: 1px solid var(--nt-line-2); padding-bottom: 1px; }
+.nt-foot-link:hover { color: var(--nt-teal); border-color: var(--nt-teal); }
+
+.nt-about { display: flex; flex-direction: column; gap: 24px; }
+.nt-about .nt-what-points { grid-template-columns: 1fr; }
+
+@media (min-width: 700px) {
+    .nt-owner { padding: 26px; gap: 18px; }
+    .nt-owner-head { gap: 20px; }
+    .nt-owner-name { font-size: 24px; }
+    .nt-owner-bio { font-size: 16px; }
+    .nt-about .nt-what-points { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Owner buttons read right to left: the CV first, LinkedIn after it. */
+.nt-owner { direction: rtl; }
+.nt-owner-actions { justify-content: flex-start; }
+.nt-owner-bio { text-align: right; }
+
+/* -------------------------------------------------------------- */
+/* React app shell: a route change fades the new page in, and the  */
+/* troubleshooting panel opens and closes instead of snapping.      */
+/* -------------------------------------------------------------- */
+.nt-route { display: flex; flex-direction: column; }
+.nt-route.is-entering { animation: nt-route-in 190ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes nt-route-in {
+    from { opacity: 1; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+}
+
+.nt-acc-body { animation: nt-acc-in 200ms cubic-bezier(0.22, 1, 0.36, 1) both; overflow: hidden; }
+@keyframes nt-acc-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: none; }
+}
+.nt-acc-head { transition: background-color 180ms var(--ease), border-color 180ms var(--ease); }
+.nt-acc-icon { transition: transform 180ms var(--ease); }
+.nt-acc.is-open .nt-acc-icon { transform: rotate(180deg); }
+
+@media (prefers-reduced-motion: reduce) {
+    .nt-route.is-entering,
+    .nt-acc-body { animation: none; }
+    .nt-acc-icon, .nt-acc-head { transition: none; }
+}
+
+/* The quiz block and the guides block share one height on a laptop. */
+@media (min-width: 900px) {
+    .nt-pair { align-items: stretch; }
+    .nt-big-btn { margin-top: auto; }
+    .nt-big-links { flex: 1 1 auto; }
+}
+
+/* Long unbreakable tokens inside error cards (registry paths, commands) must
+   wrap instead of widening the card and the page. */
+.nt-error-card, .nt-error-card * { min-width: 0; }
+.nt-error-card p, .nt-error-card li, .nt-error-card .nt-step-title { overflow-wrap: anywhere; }
+
+/* The role line breaks evenly instead of leaving one word on its own line. */
+.nt-owner-role { text-wrap: balance; }
+
+/* The role line: one line on a laptop, two stacked lines on a phone, so no
+   word is left stranded on a line of its own. */
+.nt-owner-role { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 6px; }
+@media (max-width: 560px) {
+    .nt-owner-role { flex-direction: column; align-items: center; gap: 1px; font-size: 12.5px; }
+    .nt-owner-role .nt-role-sep { display: none; }
+}
+
+/* A quiz title that wraps keeps both lines on the same left edge. */
+.nt-quiz-row .nt-quiz-text { text-align: start; }
+.nt-quiz-row .nt-tool-name, .nt-quiz-row .nt-tool-ar, .nt-quiz-row .nt-tool-line { text-align: start; }
+
+/* Quiz list reads right to left: the name block on the right, the action on
+   the left, the English quiz name still shown LTR. */
+.nt-quiz-row { direction: rtl; }
+.nt-quiz-row .nt-quiz-text { align-items: flex-end; text-align: right; }
+.nt-quiz-row .nt-tool-name { direction: ltr; text-align: right; }
+.nt-quiz-row .nt-card-label { text-align: left; }
+
+/* The answer badge: filled in both themes, the digit always readable. */
+.nt-opt.is-right .nt-opt-key { background: var(--nt-success); color: var(--nt-on-accent); }
+.nt-opt.is-wrong .nt-opt-key { background: var(--nt-error); color: var(--nt-on-accent); }
+
+/* Useful links */
+.nt-link-list { display: flex; flex-direction: column; gap: 10px; }
+.nt-link-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 16px;
+    border: 1px solid var(--nt-line);
+    border-radius: 12px;
+    background: var(--nt-surface);
+    color: inherit;
+    text-decoration: none;
+}
+.nt-link-row:hover { background: var(--nt-hover); border-color: var(--nt-line-2); }
+.nt-link-body { display: flex; flex-direction: column; gap: 4px; flex: 1 1 auto; min-width: 0; text-align: right; }
+.nt-link-name { font-size: 15px; font-weight: 600; color: var(--nt-ink); }
+.nt-link-desc { font-size: 13px; line-height: 1.55; color: var(--nt-ink-2); }
+.nt-link-warn { font-size: 12.5px; line-height: 1.5; color: var(--nt-warn, #f0b429); }
+.nt-link-host { font-size: 11.5px; color: var(--nt-ink-3); direction: ltr; text-align: left; }
+.nt-link-arrow { color: var(--nt-ink-3); flex: 0 0 auto; }
+.nt-page-foot { margin: 0; color: var(--nt-ink-3); font-size: 12.5px; }
+
+/* Five sections have to fit on a phone without a hidden tab */
+@media (max-width: 430px) {
+    .nt-tabs { flex-wrap: wrap; overflow-x: visible; gap: 6px; }
+    .nt-tabs a { flex: 0 0 auto; min-height: 34px; font-size: 12px; padding: 0 10px; }
+}
+
+/* «امسح» inside a tool: quiet, small, and it only wipes that tool's saved input. */
+.nt-clear-row { display: flex; justify-content: flex-start; }
+.nt-clear {
+    font: inherit;
+    font-size: 13px;
+    padding: 6px 12px;
+    color: var(--nt-ink-3);
+    background: transparent;
+    border: 1px solid var(--nt-line);
+    border-radius: var(--r-btn);
+    cursor: pointer;
+    transition: color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease), transform var(--t-press) var(--ease);
+}
+.nt-clear:hover { color: var(--nt-ink); background: var(--nt-hover); border-color: var(--nt-line-2); }
+.nt-clear:active { transform: scale(0.97); }
+.nt-clear.is-done { color: var(--nt-teal); border-color: rgba(111, 194, 173, 0.4); }
+
+/* Ctrl+K search: one small button in the header, one overlay over any page. */
+.nt-search-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: inherit;
+    font-size: 13px;
+    color: var(--nt-ink-2);
+    background: var(--nt-raised);
+    border: 1px solid var(--nt-line);
+    border-radius: var(--r-btn);
+    padding: 7px 12px;
+    cursor: pointer;
+    transition: color var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease);
+}
+.nt-search-btn:hover { color: var(--nt-ink); border-color: var(--nt-line-2); }
+.nt-search-icon { font-size: 15px; line-height: 1; }
+.nt-search-key {
+    font: inherit;
+    font-size: 11px;
+    color: var(--nt-ink-3);
+    border: 1px solid var(--nt-line);
+    border-radius: 6px;
+    padding: 1px 6px;
+    letter-spacing: 0.04em;
+}
+.nt-palette-back {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(8, 6, 5, 0.62);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 9vh 14px 14px;
+    backdrop-filter: blur(2px);
+}
+.nt-palette {
+    width: min(640px, 100%);
+    background: var(--nt-raised);
+    border: 1px solid var(--nt-line-2);
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
+}
+.nt-palette-input {
+    width: 100%;
+    border: 0;
+    background: transparent;
+    color: var(--nt-ink);
+    font: inherit;
+    font-size: 17px;
+    padding: 16px 18px;
+    outline: none;
+}
+.nt-palette-list { max-height: 54vh; overflow-y: auto; border-top: 1px solid var(--nt-line); }
+.nt-palette-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+    text-align: right;
+    background: transparent;
+    border: 0;
+    color: var(--nt-ink);
+    padding: 10px 16px;
+    cursor: pointer;
+}
+.nt-palette-item.is-on { background: var(--nt-hover); }
+.nt-palette-kind {
+    font-size: 11px;
+    color: var(--nt-ink-3);
+    border: 1px solid var(--nt-line);
+    border-radius: 999px;
+    padding: 2px 8px;
+    white-space: nowrap;
+    margin-top: 2px;
+}
+.nt-palette-body { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.nt-palette-title { font-size: 15px; }
+.nt-palette-sub { font-size: 12px; color: var(--nt-ink-3); line-height: 1.5; }
+.nt-palette-empty { padding: 18px; margin: 0; color: var(--nt-ink-3); font-size: 14px; }
+@media (max-width: 560px) {
+    .nt-search-text { display: none; }
+    .nt-search-key { display: none; }
+    .nt-palette-back { padding-top: 5vh; }
+}
+.nt-palette-input::-webkit-search-cancel-button,
+.nt-palette-input::-webkit-search-decoration { display: none; }
+
+/* Command reference: flags and examples sit under the Arabic line, Latin kept LTR. */
+.nt-cmd-flags { list-style: none; margin: 8px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.nt-cmd-flags li { display: flex; gap: 8px; align-items: baseline; font-size: 13px; color: var(--nt-ink-2); }
+.nt-cmd-flags code {
+    font-family: var(--ds-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 12px;
+    color: var(--nt-teal);
+    background: var(--ds-foreground-5);
+    border-radius: 6px;
+    padding: 2px 6px;
+    white-space: nowrap;
+}
+.nt-cmd-examples { display: flex; flex-direction: column; gap: 6px; margin-top: 10px; }
+.nt-cmd-example {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: var(--ds-foreground-5);
+    border: 1px solid var(--nt-line);
+    border-radius: 8px;
+    padding: 6px 8px;
+}
+.nt-cmd-example code {
+    font-family: var(--ds-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 12.5px;
+    color: var(--nt-ink);
+    overflow-x: auto;
+    white-space: nowrap;
+}
+
+/* Home numbers, the favourite star, the interview timer and the skill badges. */
+.nt-stats {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 10px;
+    margin: 22px 0 4px;
+}
+.nt-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 12px 8px;
+    border: 1px solid var(--nt-line);
+    border-radius: var(--r-btn);
+    background: var(--nt-surface);
+}
+.nt-stat-n { font-family: var(--ds-font-display); font-size: 22px; color: var(--nt-ink); }
+.nt-stat-label { font-size: 12px; color: var(--nt-ink-3); }
+@media (max-width: 520px) { .nt-stat-n { font-size: 18px; } .nt-stat-label { font-size: 11px; } }
+
+.nt-fav {
+    font: inherit;
+    font-size: 17px;
+    line-height: 1;
+    color: var(--nt-ink-3);
+    background: var(--nt-raised);
+    border: 1px solid var(--nt-line);
+    border-radius: var(--r-btn);
+    padding: 7px 10px;
+    cursor: pointer;
+    transition: color var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease);
+}
+.nt-fav:hover { color: var(--nt-amber); border-color: var(--nt-line-2); }
+.nt-fav.is-on { color: var(--nt-amber); border-color: rgba(232, 178, 95, 0.45); }
+
+.nt-timer { margin: 0; font-size: 13px; color: var(--nt-teal); }
+.nt-timer.is-low { color: var(--nt-coral); }
+.nt-quiz-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.nt-interview { border-color: rgba(232, 178, 95, 0.4); }
+
+.nt-badges { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.nt-badge {
+    font-size: 12.5px;
+    color: var(--nt-ink-2);
+    background: var(--ds-foreground-5);
+    border: 1px solid var(--nt-line);
+    border-radius: 999px;
+    padding: 5px 12px;
+}
+/* Interview round: the chosen answer is marked as chosen, never as right or wrong. */
+.nt-opt.is-picked {
+    border-color: var(--accent, var(--nt-teal));
+    background: var(--accent-wash, rgba(111, 194, 173, 0.13));
+}
+
+/* Smaller hero: one line of title, one sentence, one primary action. */
+.nt-home-hero { padding: 26px 22px 24px; }
+.nt-home-title { font-size: 30px; line-height: 1.35; margin: 0 0 8px; }
+.nt-home-intro { font-size: 14.5px; margin: 0 0 14px; max-width: 46ch; }
+.nt-hero-note { margin: 10px 0 0; font-size: 12.5px; color: var(--nt-ink-3); }
+@media (max-width: 640px) {
+    .nt-home-hero { padding: 18px 16px 18px; }
+    .nt-home-title { font-size: 24px; }
+    .nt-home-intro { font-size: 13.5px; }
+}
+
+/* A wrong field says so under itself; the last good result stays, dimmed. */
+.nt-input.is-invalid { border-color: var(--ds-danger); }
+.nt-input.is-invalid:focus { outline-color: var(--ds-danger); }
+.nt-field-error { display: block; margin-top: 5px; font-size: 13.5px; color: var(--ds-danger); line-height: 1.7; text-align: right; }
+.nt-stale-note { margin: 0 0 8px; font-size: 12.5px; color: var(--nt-amber); }
+.is-stale { opacity: 0.45; filter: saturate(0.6); pointer-events: none; }
+
+/* Dense results: a table on desktop, the same rows as cards on a phone. */
+.nt-results { width: 100%; border-collapse: collapse; margin-top: 6px; }
+.nt-results th {
+    width: 150px;
+    text-align: right;
+    font-weight: 500;
+    font-size: 13px;
+    color: var(--nt-ink-2);
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--nt-line);
+    vertical-align: middle;
+}
+.nt-results td {
+    padding: 9px 12px;
+    border-bottom: 1px solid var(--nt-line);
+    color: var(--nt-ink);
+    vertical-align: middle;
+}
+.nt-results-value {
+    display: block;
+    font-family: var(--ds-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace);
+    font-size: 14px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 100%;
+}
+.nt-results td.nt-results-copy { width: 44px; text-align: center; padding: 4px 6px; }
+.nt-copy-icon {
+    font: inherit;
+    font-size: 14px;
+    line-height: 1;
+    color: var(--nt-ink-3);
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 7px;
+    padding: 5px 7px;
+    cursor: pointer;
+    transition: color var(--t-ui) var(--ease), background-color var(--t-ui) var(--ease), border-color var(--t-ui) var(--ease);
+}
+.nt-copy-icon:hover { color: var(--nt-ink); background: var(--nt-hover); border-color: var(--nt-line); }
+.nt-copy-icon.is-done { color: var(--nt-teal); }
+@media (max-width: 767px) {
+    .nt-results, .nt-results tbody, .nt-results tr, .nt-results th, .nt-results td { display: block; }
+    .nt-results tr {
+        border: 1px solid var(--nt-line);
+        border-radius: var(--r-card, 14px);
+        padding: 10px 12px;
+        margin-bottom: 8px;
+        background: var(--nt-surface);
+    }
+    .nt-results tr > th {
+        width: auto;
+        border: 0;
+        padding: 0 0 3px;
+        font-size: 12px;
+        white-space: normal;
+        overflow: visible;
+        text-overflow: clip;
+    }
+    .nt-results tr > td { border: 0; padding: 0; width: auto; }
+    .nt-results td.nt-results-copy { text-align: left; padding-top: 6px; }
+    .nt-results-value { font-size: 15px; white-space: normal; overflow: visible; text-overflow: clip; }
+}
+.nt-palette-suggest { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+
+/* One narrow field column, quick prefix chips, and big buttons instead of the
+   slider on a phone. */
+.nt-form-col { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+.nt-fields { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 10px; }
+.nt-prefix-chips { flex-wrap: nowrap; overflow-x: auto; max-width: 420px; padding-bottom: 2px; scrollbar-width: none; }
+.nt-prefix-chips::-webkit-scrollbar { height: 0; }
+.nt-prefix-row { width: 100%; max-width: 420px; }
+
+.nt-prefix-row { display: flex; align-items: center; gap: 14px; }
+.nt-prefix-row .nt-range { flex: 1; }
+.nt-prefix-btns { display: none; align-items: center; gap: 8px; }
+.nt-prefix-btn {
+    font: inherit;
+    font-size: 20px;
+    line-height: 1;
+    color: var(--nt-ink);
+    background: var(--nt-raised);
+    border: 1px solid var(--nt-line-2);
+    border-radius: var(--r-btn);
+    padding: 12px 18px;
+    cursor: pointer;
+}
+.nt-prefix-btn:active { transform: scale(0.96); }
+.nt-prefix-value { font-family: var(--ds-font-mono, ui-monospace, monospace); font-size: 16px; color: var(--nt-teal); }
+.nt-example-line { margin: 2px 0 0; max-width: 420px; font-size: 12.5px; color: var(--nt-ink-3); }
+.nt-link-btn {
+    font: inherit;
+    font-size: 12.5px;
+    color: var(--nt-teal);
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+@media (max-width: 640px) {
+    .nt-prefix-row .nt-range { display: none; }
+    .nt-prefix-btns { display: flex; }
+    .nt-fields { max-width: none; }
+    .nt-prefix-chips, .nt-prefix-row, .nt-example-line { max-width: none; }
+    .nt-form-col { align-items: stretch; }
+    .nt-prefix-chips { justify-content: flex-start; }
+}
+
+/* One toast for every copy, and the octet strip above the results. */
+.nt-toast {
+    position: fixed;
+    left: 50%;
+    bottom: 26px;
+    transform: translateX(-50%);
+    z-index: 90;
+    background: var(--nt-ink);
+    color: var(--nt-bg);
+    font-size: 13.5px;
+    padding: 9px 18px;
+    border-radius: 999px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    animation: nt-toast-in 160ms var(--ease, ease-out);
+}
+@keyframes nt-toast-in {
+    from { opacity: 0; transform: translate(-50%, 8px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+.nt-octets { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin: 4px 0 14px; }
+.nt-octet {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 8px;
+    border: 1px solid var(--nt-line);
+    border-radius: var(--r-btn);
+    background: var(--nt-surface);
+}
+.nt-octet-value { font-family: var(--ds-font-mono, ui-monospace, monospace); font-size: 15px; color: var(--nt-ink); text-align: center; }
+.nt-octet-bits { display: flex; justify-content: center; gap: 1px; }
+.nt-bit-cell {
+    font-family: var(--ds-font-mono, ui-monospace, monospace);
+    font-size: 10.5px;
+    color: var(--nt-ink-3);
+    background: var(--ds-foreground-5);
+    border-radius: 2px;
+    padding: 1px 1px;
+}
+.nt-bit-cell.is-net { color: var(--nt-teal); background: rgba(111, 194, 173, 0.16); }
+@media (max-width: 560px) {
+    .nt-octets { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nt-bit-cell { font-size: 9.5px; }
+}
+
+/* Copy-all sits above the results; the checks read like a colleague's notes. */
+.nt-results-head { display: flex; justify-content: flex-start; margin-bottom: 10px; }
+.nt-checks { margin-top: 14px; border: 1px solid var(--nt-line); border-radius: var(--r-card, 14px); padding: 12px 14px; background: var(--nt-surface); }
+.nt-checks-title { margin: 0 0 8px; font-size: 13px; color: var(--nt-ink-2); }
+.nt-checks ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 7px; }
+.nt-checks li { display: flex; gap: 8px; align-items: flex-start; font-size: 13.5px; line-height: 1.7; color: var(--nt-ink-2); }
+.nt-check-mark { flex: 0 0 auto; font-size: 13px; line-height: 1.7; }
+.nt-checks li.is-ok .nt-check-mark { color: var(--nt-teal); }
+.nt-checks li.is-warn .nt-check-mark { color: var(--nt-amber); }
+
+/* Trust block under a tool, the privacy badge under the header, and the phone
+   nav as one row that slides. */
+.nt-trust { margin-top: 26px; border-top: 1px solid var(--nt-line); padding-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+.nt-trust-when { margin: 0; font-size: 13.5px; color: var(--nt-ink-2); }
+.nt-faq { border: 1px solid var(--nt-line); border-radius: var(--r-btn); background: var(--nt-surface); padding: 10px 12px; }
+.nt-faq summary { cursor: pointer; font-size: 13.5px; color: var(--nt-ink); list-style: none; display: flex; justify-content: space-between; gap: 8px; }
+.nt-faq summary::-webkit-details-marker { display: none; }
+.nt-faq summary::after { content: '+'; color: var(--nt-ink-3); }
+.nt-faq[open] summary::after { content: '−'; }
+.nt-faq p { margin: 8px 0 0; font-size: 13px; line-height: 1.8; color: var(--nt-ink-2); }
+.nt-trust-privacy { margin: 4px 0 0; font-size: 12.5px; color: var(--nt-teal); }
+.nt-trust-date { margin: 0; font-size: 12px; color: var(--nt-ink-3); }
+.nt-privacy-badge { margin: 6px 0 0; font-size: 11.5px; color: var(--nt-ink-3); text-align: right; }
+.nt-all-tools { display: none; }
+@media (max-width: 700px) {
+    .nt-tabs { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+    .nt-tabs::-webkit-scrollbar { height: 0; }
+    .nt-tabs a { flex: 0 0 auto; }
+    .nt-all-tools {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        font-size: 18px;
+        color: var(--nt-ink-2);
+        border: 1px solid var(--nt-line);
+        border-radius: var(--r-btn);
+        text-decoration: none;
+    }
+}
+.nt-quiz-score { margin: 0; font-size: 12.5px; color: var(--nt-teal); }
+
+/* Phone and tablet: every control is at least 44px tall, and grids step down
+   instead of squeezing. */
+@media (max-width: 1100px) {
+    .nt-tabs a, .nt-all-tools, .nt-brand-link, .nt-theme, .nt-install, .nt-search-btn,
+    .nt-fav, .nt-share, .nt-chip, .nt-clear, .nt-copy, .nt-copy-icon, .nt-faq summary,
+    .nt-link-btn, .nt-foot-link {
+        min-height: 44px;
+        display: inline-flex;
+        align-items: center;
+    }
+    .nt-fav, .nt-share, .nt-all-tools, .nt-copy-icon { min-width: 44px; justify-content: center; }
+    .nt-chip { padding-top: 10px; padding-bottom: 10px; }
+    .nt-link-btn { padding: 10px 0; }
+    .nt-range { min-height: 44px; }
+    .nt-big-link { min-height: 44px; }
+}
+@media (max-width: 480px) {
+    .nt-cards { grid-template-columns: 1fr; }
+    .nt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Very small phones: the header keeps only what a first visit needs. */
+@media (max-width: 430px) {
+    .nt-head { row-gap: 6px; }
+    .nt-install { display: none; }
+    .nt-brand-name { font-size: 17px; }
+    .nt-search-btn { padding: 8px 10px; }
+}
+
+/* -------------------------------------------------------------- */
+/* Review round: reading order, Latin tokens, crumbs, first screen */
+/* -------------------------------------------------------------- */
+
+/* A Latin run stays one left-to-right unit, even when it is the whole label. */
+.lat-wrap { white-space: normal; }
+
+/* Reading order is right to left: the first card sits at the right edge, and a
+   short last row starts at the right instead of leaving a gap there. */
+.nt-sections,
+.nt-top-grid,
+.nt-cards,
+.nt-tools,
+.nt-needs,
+.nt-what-points,
+.nt-pair { direction: rtl; }
+
+/* Every section card says how much is inside it. */
+.nt-section-card-count { font-size: 11.5px; color: var(--nt-ink-3); }
+
+/* The three tools people open most, right under the hero. */
+.nt-home-block.is-quick { gap: 8px; }
+.nt-more-line { margin: 0; font-size: 13px; text-align: right; }
+
+/* Breadcrumb and a way back, above every page except the home page. */
+.nt-crumbs { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 0 0 16px; }
+.nt-crumbs-trail { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; font-size: 13px; color: var(--nt-ink-3); }
+.nt-crumbs-trail a { color: var(--nt-ink-2); text-decoration: none; }
+.nt-crumbs-trail a:hover { color: var(--nt-teal); }
+.nt-crumbs-sep { opacity: 0.55; }
+.nt-crumbs-now { color: var(--nt-ink); font-weight: 600; }
+.nt-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    min-height: 36px;
+    padding: 0 12px;
+    border: 1px solid var(--nt-line);
+    border-radius: var(--r-btn);
+    background: transparent;
+    color: var(--nt-ink-2);
+    font: inherit;
+    font-size: 13px;
+    text-decoration: none;
+}
+.nt-back:hover { color: var(--nt-ink); border-color: var(--nt-line-2); }
+
+/* Search: a close you can see, not only the Escape key. */
+.nt-palette { position: relative; }
+.nt-palette-close {
+    position: absolute;
+    top: 9px;
+    left: 9px;
+    z-index: 2;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid var(--nt-line-2);
+    background: var(--nt-raised);
+    color: var(--nt-ink-2);
+    font: inherit;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+.nt-palette-close:hover { color: var(--nt-ink); border-color: var(--nt-teal); }
+.nt-palette-input { padding-left: 56px; }
+
+/* Owner block on the home page: a card, not a biography. */
+.nt-owner.is-compact {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    padding: 14px 16px;
+    border-radius: 16px;
+}
+.nt-owner.is-compact .nt-owner-photo { width: 56px; height: 56px; border-radius: 14px; }
+.nt-owner.is-compact .nt-owner-name { font-size: 17px; }
+.nt-owner.is-compact .nt-owner-role { font-size: 12px; }
+.nt-owner.is-compact .nt-owner-actions { gap: 8px; }
+.nt-owner.is-compact .nt-btn { min-height: 40px; padding: 0 14px; font-size: 13px; }
+
+/* Small phones: the header keeps only what a first visit needs. */
+@media (max-width: 430px) {
+    .nt-home-hero { padding: 18px 16px 16px; }
+    .nt-crumbs { margin-bottom: 12px; }
+}
+
+/* The section the open page belongs to stays lit, not only its own index page. */
+.nt-tabs a.is-open-section {
+    color: var(--nt-teal);
+    background: var(--nt-accent-wash);
+    border-color: var(--nt-teal);
+    font-weight: 600;
+}
+
+/* /about is the one English page: everything on it reads left to right. */
+.nt-about.is-en,
+.nt-about.is-en .nt-owner,
+.nt-about.is-en .nt-what-points { direction: ltr; }
+.nt-about.is-en .nt-owner-name,
+.nt-about.is-en .nt-owner-role,
+.nt-about.is-en .nt-owner-bio,
+.nt-about.is-en .nt-what-point-title,
+.nt-about.is-en .nt-what-point-line,
+.nt-about.is-en .nt-trust,
+.nt-about.is-en .nt-page-title,
+.nt-about.is-en .nt-page-intro { text-align: left; }
+.nt-about.is-en .nt-owner-head,
+.nt-about.is-en .nt-owner-actions { direction: ltr; justify-content: flex-start; }
+/* The Arabic pages push this row to the far edge with margin-inline-start:auto.
+   On the English page inline-start is the left edge, so that same auto margin
+   pushes the buttons to the right. It is cleared here, and they start under
+   the heading like the rest of the page. */
+.nt-about.is-en .nt-owner-actions { margin-inline-start: 0; margin-inline-end: 0; }
+
+/* /about reads as a CV: sections stacked, each line left to right. */
+.nt-cv-block { display: flex; flex-direction: column; gap: 10px; }
+.nt-cv-heading { margin: 0; font-family: var(--ds-font-display); font-size: 18px; line-height: 1.3; letter-spacing: -0.01em; color: var(--nt-ink); }
+.nt-cv-list { display: flex; flex-direction: column; gap: 10px; }
+.nt-cv-item { display: flex; flex-direction: column; gap: 4px; padding: 14px 16px; border: 1px solid var(--nt-line); border-radius: 14px; background: var(--nt-surface); }
+.nt-cv-role { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.4; color: var(--nt-ink); }
+.nt-cv-org { margin: 0; font-size: 13px; line-height: 1.5; color: var(--nt-teal); }
+.nt-cv-line { margin: 0; font-size: 13.5px; line-height: 1.7; color: var(--nt-ink-2); }
+.nt-about.is-en .nt-badges { direction: ltr; justify-content: flex-start; }
+.nt-about.is-en .nt-owner-bio { text-align: left; }
+
+/* Six prefix chips fit a 360-390 phone without a sideways nudge. */
+@media (max-width: 430px) {
+    .nt-chips { gap: 6px; }
+    .nt-chip { padding: 0 11px; }
+    .nt-prefix-chips .nt-chip { padding: 0 10px; }
+}
+
+/* «امسح» belongs under the fields on the right, not stranded on the left. */
+.nt-clear-row { justify-content: flex-end; }
+
+/* -------------------------------------------------------------- */
+/* Art and motion: a drawing in the hero, faint geometry behind     */
+/* every page, and movement that never gets in the way of using it. */
+/* -------------------------------------------------------------- */
+
+/* The backdrop is one fixed layer behind everything: two soft washes and a
+   dot grid, faint enough that no line of text sits on a busy patch. */
+.nt-shell { position: relative; isolation: isolate; }
+.nt-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+        radial-gradient(680px 420px at 88% -6%, rgba(111, 194, 173, 0.10), transparent 70%),
+        radial-gradient(620px 460px at 6% 102%, rgba(154, 160, 224, 0.09), transparent 72%),
+        radial-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: auto, auto, 24px 24px;
+}
+[data-theme="light"] .nt-backdrop {
+    background-image:
+        radial-gradient(680px 420px at 88% -6%, rgba(26, 122, 104, 0.10), transparent 70%),
+        radial-gradient(620px 460px at 6% 102%, rgba(74, 84, 168, 0.08), transparent 72%),
+        radial-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+}
+
+/* Hero network: the links flow, the nodes breathe, the ring turns slowly. */
+.nt-net-flow { animation: nt-net-flow 9s linear infinite; }
+.nt-net-node { animation: nt-net-blink 4s ease-in-out infinite; }
+.nt-net-ring { animation: nt-net-turn 70s linear infinite; transform-origin: 210px 112px; }
+@keyframes nt-net-flow { to { stroke-dashoffset: -84; } }
+@keyframes nt-net-blink { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes nt-net-turn { to { transform: rotate(360deg); } }
+
+/* Small drawings: an empty result and a broken link. */
+.nt-empty-wrap { display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 16px 0; text-align: center; }
+.nt-empty-art { width: 120px; height: 84px; opacity: 0.85; }
+.nt-notfound-art { width: 180px; height: 110px; align-self: center; opacity: 0.9; margin: 4px 0 10px; }
+.nt-spark { animation: nt-spark 2.8s ease-in-out infinite; }
+@keyframes nt-spark { 0%, 100% { opacity: 0.35; } 45% { opacity: 1; } }
+
+/* Cards lift 2px on a real pointer and settle on press. Nothing blocks a tap. */
+.nt-top-card,
+.nt-section-card,
+.nt-tool,
+.nt-card,
+.nt-quiz-row,
+.nt-cv-item {
+    transition:
+        transform 180ms var(--ease),
+        box-shadow 180ms var(--ease),
+        border-color 180ms var(--ease),
+        background-color 180ms var(--ease);
+}
+@media (hover: hover) and (pointer: fine) {
+    .nt-top-card:hover,
+    .nt-section-card:hover,
+    .nt-tool:hover,
+    .nt-card:hover,
+    .nt-quiz-row:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 12px 26px rgba(0, 0, 0, 0.26);
+    }
+}
+.nt-top-card:active,
+.nt-section-card:active,
+.nt-tool:active,
+.nt-quiz-row:active { transform: translateY(0); }
+
+/* Page changes fade in over 240ms instead of snapping. */
+.nt-route.is-entering { animation-duration: 240ms; }
+
+/* Reduced motion: everything stops. The site still works exactly the same. */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+    .nt-route.is-entering { animation: none !important; }
+}
+
+/* The hero drawing sits beside the words on a laptop and stays out of the way
+   on a phone, so the first tool is still one short scroll from the top. */
+@media (min-width: 1100px) {
+    .nt-home-hero.nt-hero-v2 {
+        display: grid;
+        grid-template-columns: 0.9fr 1.1fr;
+        align-items: center;
+        column-gap: 28px;
+        row-gap: 8px;
+    }
+    .nt-home-hero.nt-hero-v2 > * { grid-column: 2; }
+    .nt-home-hero.nt-hero-v2 .nt-hero-art {
+        grid-column: 1;
+        grid-row: 1 / span 5;
+        display: block;
+        justify-self: center;
+        max-width: 360px;
+        margin: 0;
+    }
+}
+@media (max-width: 1099px) {
+    .nt-home-hero .nt-hero-art { display: none; }
+}
+
+/* The 404 drawing sits in the middle of the page, not at the edge. */
+.nt-notfound-art { display: block; margin: 6px auto 12px; }
+
+/* The privacy line is a row of its own, so it can never be clipped at the edge. */
+.nt-privacy-badge {
+    flex: 1 1 100%;
+    width: 100%;
+    order: 9;
+    margin: 4px 0 0;
+    padding: 2px 0;
+    text-align: right;
+    white-space: normal;
+}
+
+/* A Latin token inside Arabic text gets a hair of space on both sides, so
+   «الـsubnet mask» never reads as one glued word. */
+.lat { margin-inline: 0.14em; }
+
+/* Under a tool's title: when to use this one instead of the one next to it. */
+.nt-use-line {
+    margin: 2px 0 0;
+    padding: 8px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--nt-line);
+    background: var(--nt-hover);
+    font-size: 13px;
+    line-height: 1.7;
+    color: var(--nt-ink-2);
+    text-align: right;
+}
+
+/* -------------------------------------------------------------- */
+/* Design system: one scale for space, type, corners and motion.    */
+/* Everything below is the last word, so the pages agree with each  */
+/* other instead of each drifting on its own.                       */
+/* -------------------------------------------------------------- */
+:root {
+    /* Space: 4 / 8 / 12 / 16 / 24 / 32 / 48 and nothing in between. */
+    --sp-1: 4px;
+    --sp-2: 8px;
+    --sp-3: 12px;
+    --sp-4: 16px;
+    --sp-5: 24px;
+    --sp-6: 32px;
+    --sp-7: 48px;
+
+    /* Corners: one small, one card, one large. */
+    --r-sm: 10px;
+    --r-md: 14px;
+    --r-lg: 20px;
+    --r-card: 14px;
+    --r-btn: 10px;
+
+    /* Elevation: three steps, no more. */
+    --sh-1: 0 1px 2px rgba(0, 0, 0, 0.18);
+    --sh-2: 0 8px 20px rgba(0, 0, 0, 0.24);
+    --sh-3: 0 16px 40px rgba(0, 0, 0, 0.32);
+
+    /* One curve, three durations. */
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    --t-fast: 140ms;
+    --t-ui: 200ms;
+    --t-page: 240ms;
+
+    /* Status colours, used the same way everywhere. */
+    --ok: #4fb27f;
+    --warn: #d9a441;
+    --err: #e0645c;
+}
+
+/* Type scale: one size per level, the same on every page. */
+.nt-page-title { font-size: 32px; line-height: 1.22; letter-spacing: -0.02em; }
+.nt-home-title { font-size: 30px; line-height: 1.25; letter-spacing: -0.02em; }
+.nt-group-title { font-size: 21px; line-height: 1.35; }
+.nt-home-h2 { font-size: 19px; line-height: 1.4; }
+.nt-card-label, .nt-field-label { font-size: 13.5px; line-height: 1.5; }
+.nt-page-intro, .nt-page-fact, .nt-card-use, .nt-tool-line, .nt-step-ar { font-size: 14.5px; line-height: 1.75; }
+.nt-prose, .nt-guide-body, .nt-answer p { line-height: 1.85; }
+@media (min-width: 900px) {
+    .nt-page-title { font-size: 40px; }
+    .nt-home-title { font-size: 34px; }
+    .nt-group-title { font-size: 24px; }
+    /* Reading columns stay short enough to track with the eye. */
+    .nt-page-intro, .nt-page-fact, .nt-prose, .nt-owner-bio, .nt-trust-when { max-width: 68ch; }
+}
+
+/* Spacing between blocks is the same everywhere. */
+.nt-page { gap: var(--sp-5); }
+.nt-group { gap: var(--sp-3); }
+.nt-home-block { gap: var(--sp-3); }
+.nt-home { gap: var(--sp-5); }
+.nt-cards, .nt-tools, .nt-top-grid, .nt-sections, .nt-what-points, .nt-needs { gap: var(--sp-3); }
+.nt-card, .nt-tool, .nt-quiz-row, .nt-review-item, .nt-check, .nt-cv-item { padding: var(--sp-4); border-radius: var(--r-md); }
+.nt-btn, .nt-chip, .nt-tabs a, .nt-back { border-radius: var(--r-sm); }
+
+/* Cards in one row are the same height, so a row never looks broken. */
+.nt-tools, .nt-top-grid, .nt-cards, .nt-sections, .nt-what-points { align-items: stretch; }
+.nt-tool, .nt-top-card, .nt-section-card, .nt-card, .nt-what-point, .nt-cv-item { height: 100%; }
+
+/* One motion language: same duration, same curve, same lift. */
+.nt-top-card, .nt-section-card, .nt-tool, .nt-card, .nt-quiz-row, .nt-cv-item, .nt-btn, .nt-chip {
+    transition:
+        transform var(--t-ui) var(--ease),
+        box-shadow var(--t-ui) var(--ease),
+        border-color var(--t-ui) var(--ease),
+        background-color var(--t-ui) var(--ease),
+        color var(--t-ui) var(--ease);
+}
+.nt-btn:active, .nt-chip:active, .nt-top-card:active, .nt-section-card:active, .nt-tool:active {
+    transform: translateY(1px);
+}
+.nt-route.is-entering { animation-duration: var(--t-page); }
+
+/* Status colours, one meaning each. */
+.nt-field-error, .nt-error-title { color: var(--err); }
+.nt-input.is-invalid { border-color: var(--err); }
+.nt-field.is-ok .nt-input { border-color: var(--ok); }
+.nt-note-title { color: var(--warn); }
+
+/* A plain reference table: same border, same rhythm as the result table. */
+.nt-table-wrap { width: 100%; overflow-x: auto; }
+.nt-ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13.5px;
+    line-height: 1.6;
+}
+.nt-ref-table th,
+.nt-ref-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--nt-line);
+    text-align: right;
+}
+.nt-ref-table th { color: var(--nt-ink-2); font-weight: 600; font-size: 12.5px; }
+.nt-ref-table td[dir="ltr"] { font-family: var(--ds-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace); font-size: 12.5px; }
+.nt-ref-table tbody tr:last-child td { border-bottom: 0; }
+
+/* One quiet line of explanation under a table or a field. */
+.nt-note-line { margin: 0; font-size: 13px; line-height: 1.7; color: var(--nt-ink-2); text-align: right; }
+
+/* The drawings share one line weight and one palette. */
+.nt-hero-art svg [stroke],
+.nt-empty-art [stroke],
+.nt-notfound-art [stroke] { stroke-linecap: round; stroke-linejoin: round; }
+
+/* -------------------------------------------------------------- */
+/* Mobile header: one compact row plus a thin section strip        */
+/* -------------------------------------------------------------- */
+.nt-foot-privacy { display: none; margin: 6px 0 0; font-size: 11.5px; color: var(--nt-ink-3); }
+
+@media (max-width: 700px) {
+    .nt-head {
+        padding: 6px 0 6px;
+        margin: -6px 0 0;
+        gap: 6px;
+        row-gap: 6px;
+        flex-wrap: wrap;
+        align-items: center;
+    }
+    .nt-brand-link { height: 34px; min-height: 34px; align-items: center; }
+    .nt-brand-mark { width: 14px; height: 14px; }
+    .nt-brand-name { font-size: 16px; letter-spacing: -0.01em; }
+    .nt-search-btn, .nt-theme, .nt-fav, .nt-share {
+        width: 34px;
+        min-width: 34px;
+        height: 34px;
+        min-height: 34px;
+        padding: 0;
+        justify-content: center;
+        border-radius: 10px;
+    }
+    .nt-search-text, .nt-search-key, .nt-theme-opts, .nt-theme-sep { display: none; }
+    .nt-theme { margin-left: 0; }
+    .nt-all-tools { display: none; }
+    .nt-privacy-badge { display: none; }
+    .nt-tabs { gap: 6px; flex: 1 1 100%; }
+    .nt-tabs a { min-height: 32px; height: 32px; padding: 0 12px; font-size: 12.5px; }
+    .nt-foot-privacy { display: block; }
+    .nt-shell { padding-top: 6px; gap: 12px; }
+}
+
+/* -------------------------------------------------------------- */
+/* Review round: numbers on the home page are doors, and only the  */
+/* motion the review allows stays.                                 */
+/* -------------------------------------------------------------- */
+.nt-stat {
+    position: relative;
+    text-decoration: none;
+    color: inherit;
+    transition:
+        transform var(--t-ui) var(--ease),
+        border-color var(--t-ui) var(--ease),
+        box-shadow var(--t-ui) var(--ease),
+        background-color var(--t-ui) var(--ease);
+}
+.nt-stat:hover {
+    transform: translateY(-2px);
+    border-color: rgba(111, 194, 173, 0.45);
+    box-shadow: var(--sh-2);
+}
+.nt-stat:active { transform: scale(0.98); transition-duration: var(--t-press); }
+.nt-stat:hover .nt-stat-n { color: var(--nt-teal); }
+.nt-stat:hover .nt-stat-label { color: var(--nt-ink-2); }
+.nt-stat-row { display: inline-flex; align-items: center; gap: 4px; }
+.nt-stat-go {
+    font-size: 13px;
+    line-height: 1;
+    color: var(--nt-ink-3);
+    opacity: 0.6;
+    transition: opacity var(--t-ui) var(--ease), transform var(--t-ui) var(--ease), color var(--t-ui) var(--ease);
+}
+.nt-stat:hover .nt-stat-go { opacity: 1; color: var(--nt-teal); transform: translateX(-2px); }
+.nt-stat:focus-visible { outline: 2px solid var(--nt-teal); outline-offset: 2px; }
+
+/* Allowed: a 240ms page change, a lift on hover, an instant press, and one
+   slow pulse inside the hero drawing. Everything else holds still. */
+.nt-main.is-entering, .nt-route.is-entering { animation-duration: 240ms; }
+.nt-home-hero::before { animation: none; }
+.nt-dashes path { animation: none; }
+.nt-net-flow { animation: none; }
+.nt-net-ring { animation: none; }
+.nt-spark { animation: none; }
+.nt-net-node { animation: nt-net-blink 5.5s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+    .nt-net-node { animation: none !important; }
+    .nt-stat:hover { transform: none; }
+}
+
+/* -------------------------------------------------------------- */
+/* Full-width header over one centred 1280 column                  */
+/* -------------------------------------------------------------- */
+.nt-head {
+    display: block;
+    width: 100%;
+    margin: 0;
+    padding: 10px 0 8px;
+    background: rgba(11, 18, 32, 0.92);
+    border-bottom: 1px solid var(--nt-line);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+[data-theme="light"] .nt-head { background: rgba(250, 248, 246, 0.92); }
+.nt-head-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 18px;
+}
+.nt-head-inner > * { min-width: 0; }
+.nt-privacy-badge {
+    order: 9;
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    margin: 2px 0 0;
+    text-align: right;
+    white-space: normal;
+}
+.nt-shell { max-width: 1280px; }
+@media (min-width: 1100px) {
+    .nt-head-inner { padding: 0 32px; }
+    .nt-shell { max-width: 1280px; padding: 24px 32px 72px; }
+}
+@media (min-width: 1440px) { .nt-shell { max-width: 1280px; } }
+@media (max-width: 700px) {
+    .nt-head { padding: 6px 0; margin: 0; }
+    .nt-head-inner { padding: 0 16px; gap: 6px; row-gap: 6px; }
+    .nt-privacy-badge { display: none; }
+}
+
+/* A real space, not a visual gap: what you copy is what you see. */
+.lat { margin-inline: 0; }
+
+/* Five honest numbers, each one the count of the page it opens. */
+.nt-stats { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 760px) {
+    .nt-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .nt-stat:last-child { grid-column: 1 / -1; }
+}
+
+/* Section lists: a description needs room, so one card per row on a phone and
+   two on a laptop, never three or four. */
+.nt-tools { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .nt-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.nt-tool-line { max-width: 72ch; }
+
+/* -------------------------------------------------------------- */
+/* Micro-interactions: every control answers the pointer and the   */
+/* keyboard. Nothing moves on its own.                             */
+/* -------------------------------------------------------------- */
+a, button, input, select, textarea, summary, [tabindex] {
+    -webkit-tap-highlight-color: transparent;
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible,
+textarea:focus-visible, summary:focus-visible, [tabindex]:focus-visible {
+    outline: 2px solid var(--nt-teal);
+    outline-offset: 2px;
+}
+
+.nt-btn, .nt-install, .nt-search-btn, .nt-theme, .nt-copy, .nt-copy-icon, .nt-clear,
+.nt-chip, .nt-link-btn, .nt-tabs a, .nt-big-link, .nt-top-card, .nt-section-card,
+.nt-tool, .nt-quiz-row, .nt-fav, .nt-share, .nt-stat, .nt-acc-head, .nt-opt {
+    transition:
+        transform var(--t-ui) var(--ease),
+        background-color var(--t-ui) var(--ease),
+        border-color var(--t-ui) var(--ease),
+        color var(--t-ui) var(--ease),
+        box-shadow var(--t-ui) var(--ease);
+}
+.nt-btn:hover, .nt-install:hover, .nt-tabs a:hover, .nt-big-link:hover { transform: translateY(-1px); }
+.nt-top-card:hover, .nt-section-card:hover, .nt-tool:hover, .nt-quiz-row:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--sh-2);
+}
+.nt-btn:active, .nt-install:active, .nt-search-btn:active, .nt-theme:active,
+.nt-copy:active, .nt-copy-icon:active, .nt-clear:active, .nt-chip:active,
+.nt-link-btn:active, .nt-tabs a:active, .nt-big-link:active, .nt-top-card:active,
+.nt-section-card:active, .nt-tool:active, .nt-quiz-row:active, .nt-fav:active,
+.nt-share:active, .nt-stat:active, .nt-opt:active {
+    transform: scale(0.97);
+    transition-duration: var(--t-press);
+}
+
+/* Text links: the underline grows instead of appearing. */
+.nt-foot-link, .nt-crumbs-trail a, .nt-trust-link, .nt-note-line a {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-size: 0% 1px;
+    background-position: 100% 100%;
+    transition: background-size var(--t-ui) var(--ease), color var(--t-ui) var(--ease);
+}
+.nt-foot-link:hover, .nt-crumbs-trail a:hover, .nt-trust-link:hover, .nt-note-line a:hover {
+    background-size: 100% 1px;
+}
+
+/* Light/dark: one 240ms fade on the colours, and only while it switches. */
+html.nt-theme-anim *,
+html.nt-theme-anim *::before,
+html.nt-theme-anim *::after {
+    transition:
+        background-color 240ms var(--ease),
+        color 240ms var(--ease),
+        border-color 240ms var(--ease),
+        fill 240ms var(--ease),
+        stroke 240ms var(--ease),
+        box-shadow 240ms var(--ease) !important;
+}
+
+/* Route changes: the browser's own cross-fade where it exists, and the short
+   manual fade where it does not. Never both at once. */
+@supports (view-transition-name: root) {
+    ::view-transition-old(root) { animation: nt-vt-out 200ms var(--ease) both; }
+    ::view-transition-new(root) { animation: nt-vt-in 240ms var(--ease) both; }
+    .nt-main.is-entering, .nt-route.is-entering { animation: none; }
+}
+@keyframes nt-vt-out { to { opacity: 0; } }
+/* The new page lands at full opacity; only the old one dissolves, so nothing
+   looks washed out on the way in. */
+@keyframes nt-vt-in { from { opacity: 1; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+
+@media (prefers-reduced-motion: reduce) {
+    html.nt-theme-anim *, html.nt-theme-anim *::before, html.nt-theme-anim *::after { transition: none !important; }
+    ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+    .nt-btn:hover, .nt-install:hover, .nt-tabs a:hover, .nt-big-link:hover,
+    .nt-top-card:hover, .nt-section-card:hover, .nt-tool:hover, .nt-quiz-row:hover { transform: none; }
+}
+
+/* -------------------------------------------------------------- */
+/* Very large screens (1600px and up): a bounded widening.        */
+/* Nothing below 1600px changes: same 1280 column, same cards.    */
+/* -------------------------------------------------------------- */
+@media (min-width: 1600px) {
+    .nt-shell { max-width: 1440px; }
+    .nt-head-inner { max-width: 1440px; }
+    /* Four to a row, never narrower than a comfortable card. */
+    .nt-cards { grid-template-columns: repeat(4, minmax(280px, 1fr)); }
+    /* The home rows hold three or four cards: fit what is there, at 280px up. */
+    .nt-top-grid { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    /* Section and reference lists fill the wide column too. */
+    .nt-tools { grid-template-columns: repeat(4, minmax(280px, 1fr)); }
+    /* Long text keeps a reading measure inside the wider column. */
+    .nt-page-intro, .nt-page-fact, .nt-prose, .nt-guide-body p, .nt-answer p,
+    .nt-note-ar, .nt-note-line, .nt-owner-bio, .nt-trust-when,
+    .nt-home-intro, .nt-hero-v2 .nt-home-intro, .nt-hero-note, .nt-hero p, .nt-about p { max-width: 680px; }
+}
+
+/* -------------------------------------------------------------- */
+/* Subnet calculator: fields and result side by side on a desktop, */
+/* so the page is not a 420px column with an empty half.           */
+/* -------------------------------------------------------------- */
+@media (min-width: 1100px) {
+    .nt-calc2 {
+        display: grid;
+        grid-template-columns: minmax(380px, 460px) minmax(0, 1fr);
+        gap: 24px;
+        align-items: start;
+        direction: rtl;
+    }
+    .nt-calc2 .nt-fields { max-width: none; }
+}
+
+/* A file picker that looks like the other buttons: the input itself stays
+   hidden, the label carries the words. */
+.nt-file-pick { position: relative; display: inline-flex; }
+.nt-file-input { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: pointer; }
+.nt-file-pick:focus-within .nt-btn { border-color: var(--nt-teal); box-shadow: 0 0 0 3px rgba(45, 212, 191, 0.22); }
+
+/* A section with a single card fills the row instead of leaving half the
+   screen empty (the training section is one card today). */
+.nt-tools.is-single { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .nt-tools.is-single { grid-template-columns: 1fr; } }
+
+/* Item 20: the eye reads the Arabic name, then the arrow. The English name is
+   a small tag, and the summary stops at two lines so no card runs long. */
+.nt-tool .nt-tool-line { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nt-tool-en-tag { font-size: 11px; letter-spacing: 0.02em; border: 1px solid var(--nt-line); border-radius: 999px; padding: 1px 8px; line-height: 1.5; }
+.nt-tool-count { margin-top: 6px; font-size: 12px; color: var(--nt-ink-3); }
+
+/* Item 21: the cable drawing */
+.nt-wire-board { display: flex; flex-direction: column; gap: 14px; }
+.nt-wire-row { display: flex; flex-direction: column; gap: 6px; }
+.nt-wire-label { margin: 0; font-size: 12px; letter-spacing: 0.04em; color: var(--nt-ink-3); }
+.nt-wires { display: flex; gap: 8px; align-items: flex-end; }
+.nt-wire { flex: 1 1 0; display: flex; flex-direction: column; align-items: center; gap: 5px; min-width: 0; }
+.nt-wire-chip { width: 100%; height: 54px; border-radius: 8px; border: 1px solid rgba(0, 0, 0, 0.35); box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18); }
+.nt-wire-pin { font-size: 13px; font-weight: 600; color: var(--nt-ink-2); }
+.nt-wire-name { font-size: 11px; color: var(--nt-ink-3); text-align: center; line-height: 1.35; }
+
+/* Item 22: printing a plan keeps the result and drops the chrome */
+.nt-print-block { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 12px; }
+@media print {
+    @page { margin: 14mm; }
+    .nt-head, .nt-tabs, .nt-crumbs, .nt-back, .nt-share, .nt-foot, .nt-print-block,
+    .nt-row-actions, .nt-search, .nt-fab, .nt-toast, .nt-copy, .nt-copy-icon, .nt-btn { display: none !important; }
+    html, body { background: #fff !important; }
+    * { box-shadow: none !important; color: #111 !important; }
+    .nt-shell, .nt-main, .nt-page, .nt-card, .nt-tool, .nt-input, .nt-ref-table,
+    .nt-panel, .nt-hero, .nt-stat, .nt-result, .nt-use-line, .nt-note, .nt-field,
+    .nt-field-inner, .nt-group, .nt-step, .nt-need { background: #fff !important; background-image: none !important; }
+    .nt-card, .nt-tool, .nt-ref-table, .nt-input, .nt-panel, .nt-use-line, .nt-note { border: 1px solid #999 !important; }
+    .nt-remove, .nt-add, .nt-clear, .nt-chip-x { display: none !important; }
+    .nt-need { grid-template-columns: 1fr !important; }
+    .nt-card, .nt-tool, .nt-check, .nt-quiz-row, .nt-step { break-inside: avoid; page-break-inside: avoid; }
+    a { text-decoration: none !important; }
+}
+
+/* Guide cards: the fault on one line, the topic under it, the same on every card. */
+.nt-tool-head.is-stacked { flex-direction: column; align-items: flex-start; gap: 3px; }
