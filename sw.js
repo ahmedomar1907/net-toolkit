@@ -1,7 +1,7 @@
 // Offline: the shell and the app assets are cached on first visit, then served
 // from the cache. Navigations go to the network first so a new deploy lands,
 // and fall back to the cached shell when there is no connection.
-const CACHE = 'nettoolkit-react-v141';
+const CACHE = 'nettoolkit-react-v142';
 const SHELL = ['./', './200.html', './manifest.webmanifest', './ahmed-omar.jpg', './Ahmed-Omar-CV.pdf'];
 
 self.addEventListener('install', (event) => {
